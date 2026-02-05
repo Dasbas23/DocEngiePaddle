@@ -1,0 +1,7 @@
+customtkinter
+pypdf
+packaging
+pdf2image
+paddlepaddle
+paddleocr
+numpy

@@ -1,0 +1,271 @@
+Fecha,Archivo Original,Proveedor,Pedido,Estado,Ruta Final
+2026-01-21 03:01:01,ocr.pdf,,,OK,./data/output/Revision_Manual\ocr.pdf
+2026-01-21 04:02:59,ocr.pdf,,,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\Revision_Manual\ocr.pdf
+2026-01-21 05:18:43,arch1.pdf,CBM_IBERICA,,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\Revision_Manual\arch1.pdf
+2026-01-21 05:18:43,arch2.pdf,EUROPART,,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\Revision_Manual\arch2.pdf
+2026-01-21 05:18:43,arch3.pdf,VOLVO_TRUCKS,20,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\Volvo\20.pdf
+2026-01-21 05:18:44,Convenio-colectivo-2024_2028-protocolo-SAE.pdf,,,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\Revision_Manual\Convenio-colectivo-2024_2028-protocolo-SAE.pdf
+2026-01-21 05:22:51,arch1.pdf,CBM_IBERICA,,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\Revision_Manual\arch1.pdf
+2026-01-21 05:26:00,arch1.pdf,CBM_IBERICA,,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\Revision_Manual\arch1_DUPLICADO.pdf
+2026-01-21 05:26:06,arch1_DUPLICADO.pdf,CBM_IBERICA,,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\Revision_Manual\arch1_DUPLICADO_DUPLICADO.pdf
+2026-01-21 05:29:24,arch1_DUPLICADO_DUPLICADO.pdf,CBM_IBERICA,,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\Revision_Manual\arch1_DUPLICADO_DUPLICADO_DUPLICADO.pdf
+2026-01-21 05:37:23,arch1_DUPLICADO_DUPLICADO_DUPLICADO.pdf,CBM_IBERICA,,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\Revision_Manual\arch1_DUPLICADO_DUPLICADO_DUPLICADO_DUPLICADO_207b.pdf
+2026-01-21 05:38:13,arch1.pdf,CBM_IBERICA,,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\Revision_Manual\arch1.pdf
+2026-01-21 05:46:24,arch2.pdf,EUROPART,,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\Revision_Manual\arch2.pdf
+2026-01-21 05:46:25,arch3.pdf,VOLVO_TRUCKS,,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\Revision_Manual\arch3.pdf
+2026-01-21 05:46:26,Convenio-colectivo-2024_2028-protocolo-SAE.pdf,,,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\Revision_Manual\Convenio-colectivo-2024_2028-protocolo-SAE.pdf
+2026-01-21 05:46:26,ocr.pdf,,,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\Revision_Manual\ocr.pdf
+2026-01-22 04:05:53,arch1.pdf,CBM_IBERICA,4951667,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\CBM_Albaranes\2026-01-19_4951667.pdf
+2026-01-22 04:05:53,arch2.pdf,EUROPART,N/A,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\Revision_Manual\arch2.pdf
+2026-01-22 04:05:53,arch3.pdf,VOLVO_TRUCKS,N/A,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\Revision_Manual\arch3.pdf
+2026-01-22 04:05:53,ocr.pdf,,N/A,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\Revision_Manual\ocr.pdf
+2026-01-22 04:11:51,arch1.pdf,CBM_IBERICA,4951667,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\CBM_Albaranes\2026-01-19_4951667.pdf
+2026-01-22 04:11:51,arch2.pdf,EUROPART,N/A,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\Revision_Manual\arch2.pdf
+2026-01-22 04:11:51,arch3.pdf,VOLVO_TRUCKS,N/A,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\Revision_Manual\arch3.pdf
+2026-01-22 04:11:51,ocr.pdf,,N/A,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\Revision_Manual\ocr.pdf
+2026-01-22 04:29:17,arch2.pdf,EUROPART,N/A,OK,C:/Users/marius.ion/Documents/pdf_classifier_app/data/output\Revision_Manual\arch2_DUPLICADO_3414.pdf
+2026-01-22 04:29:17,arch3.pdf,VOLVO_TRUCKS,N/A,OK,C:/Users/marius.ion/Documents/pdf_classifier_app/data/output\Revision_Manual\arch3_DUPLICADO_1169.pdf
+2026-01-22 04:29:17,ocr.pdf,,N/A,OK,C:/Users/marius.ion/Documents/pdf_classifier_app/data/output\Revision_Manual\ocr_DUPLICADO_1868.pdf
+2026-01-22 04:30:13,arch2.pdf,EUROPART,N/A,OK,C:/Users/marius.ion/Documents/pdf_classifier_app/data/output\Revision_Manual\arch2_DUPLICADO_44a0.pdf
+2026-01-22 04:30:13,arch3.pdf,VOLVO_TRUCKS,N/A,OK,C:/Users/marius.ion/Documents/pdf_classifier_app/data/output\Revision_Manual\arch3_DUPLICADO_fddb.pdf
+2026-01-22 04:30:13,ocr.pdf,,N/A,OK,C:/Users/marius.ion/Documents/pdf_classifier_app/data/output\Revision_Manual\ocr_DUPLICADO_8a48.pdf
+2026-01-22 05:35:51,arch2.pdf,EUROPART,N/A,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\Revision_Manual\arch2_DUPLICADO_48ee.pdf
+2026-01-22 05:35:51,arch3.pdf,VOLVO_TRUCKS,7360167,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\Volvo_Albaranes\2026-01-20_7360167.pdf
+2026-01-22 05:35:51,ocr.pdf,,N/A,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\Revision_Manual\ocr_DUPLICADO_8d3b.pdf
+2026-01-22 05:49:25,arch2.pdf,EUROPART,02AL1090,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\Europart_Albaranes\2026-01-19_02AL1090.pdf
+2026-01-22 05:49:25,ocr.pdf,,N/A,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\Revision_Manual\ocr_DUPLICADO_4d64.pdf
+2026-01-23 01:46:00,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1392_001.pdf,HNTOOLS,2601188,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\HnTools_Albaranes\2026-01-23_2601188.pdf
+2026-01-23 01:46:00,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1393_001.pdf,HNTOOLS,2601251,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\HnTools_Albaranes\2026-01-23_2601251.pdf
+2026-01-23 03:09:15,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1394_001.pdf,GLOBAL_PARTS,01452,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\GlobalParts_Albaranes\2026-01-21_01452.pdf
+2026-01-23 05:14:31,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1332_001.pdf,RS_TURIA,26006209,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\RsTuria_Albaranes\2026-01-15_26006209.pdf
+2026-01-23 05:16:28,ocr.pdf,RS_TURIA,26006209,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\RsTuria_Albaranes\2026-01-15_26006209_DUPLICADO_13ac.pdf
+2026-01-23 05:36:56,2026-01-21_01452.pdf,GLOBAL_PARTS,01452,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\GlobalParts_Albaranes\2026-01-21_01452_DUPLICADO_7bf7.pdf
+2026-01-23 05:37:30,2026-01-21_01452.pdf,GLOBAL_PARTS,0100001452,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\GlobalParts_Albaranes\2026-01-21_0100001452.pdf
+2026-01-23 08:50:42,TEMP_Pag0_HNTOOLS.pdf,HNTOOLS,2600630,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\HnTools_Albaranes\2026-01-23_2600630.pdf
+2026-01-23 08:50:42,TEMP_Pag1_HNTOOLS.pdf,HNTOOLS,2600847,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\HnTools_Albaranes\2026-01-23_2600847.pdf
+2026-01-23 08:50:42,TEMP_Pag2_CBM_IBERICA.pdf,CBM_IBERICA,4953815,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\CBM_Albaranes\2026-01-20_4953815.pdf
+2026-01-23 08:50:42,TEMP_Pag3_CBM_IBERICA.pdf,CBM_IBERICA,4953804,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\CBM_Albaranes\2026-01-20_4953804.pdf
+2026-01-23 08:50:42,TEMP_Pag4_EUROPART.pdf,EUROPART,N/A,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\Revision_Manual\TEMP_Pag4_EUROPART.pdf
+2026-01-23 08:50:42,TEMP_Pag5_EUROPART.pdf,EUROPART,02AL1318,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\Europart_Albaranes\2026-01-20_02AL1318.pdf
+2026-01-23 08:50:42,TEMP_Pag6_VOLVO_TRUCKS.pdf,VOLVO_TRUCKS,7360166,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\Volvo_Albaranes\2026-01-21_7360166.pdf
+2026-01-23 08:50:42,TEMP_Pag7_VOLVO_TRUCKS.pdf,VOLVO_TRUCKS,7360181,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\Volvo_Albaranes\2026-01-21_7360181.pdf
+2026-01-23 08:50:42,TEMP_Pag8_RS_TURIA.pdf,RS_TURIA,26009170,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\RsTuria_Albaranes\2026-01-21_26009170.pdf
+2026-01-23 08:50:42,TEMP_Pag9_RS_TURIA.pdf,RS_TURIA,26008535,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\RsTuria_Albaranes\2026-01-20_26008535.pdf
+2026-01-26 10:46:47,Bon de livraison client 4956751.pdf,CBM_IBERICA,4280462,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\CBM_Albaranes\2026-01-26_4280462.pdf
+2026-01-26 13:36:05,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> SPLIT_Pag0_HNTOOLS.pdf,HNTOOLS,2600630,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\HnTools_Albaranes\2026-01-26_2600630.pdf
+2026-01-26 13:36:05,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> SPLIT_Pag1_HNTOOLS.pdf,HNTOOLS,2600847,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\HnTools_Albaranes\2026-01-26_2600847.pdf
+2026-01-26 13:36:05,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> SPLIT_Pag2_CBM_IBERICA.pdf,CBM_IBERICA,4953815,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\CBM_Albaranes\2026-01-20_4953815.pdf
+2026-01-26 13:36:05,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> SPLIT_Pag3_CBM_IBERICA.pdf,CBM_IBERICA,4953804,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\CBM_Albaranes\2026-01-20_4953804.pdf
+2026-01-26 13:36:05,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> SPLIT_Pag4_EUROPART.pdf,EUROPART,N/A,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\Revision_Manual\SPLIT_Pag4_EUROPART.pdf
+2026-01-26 13:36:05,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> SPLIT_Pag5_EUROPART.pdf,EUROPART,02AL1318,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\Europart_Albaranes\2026-01-20_02AL1318.pdf
+2026-01-26 13:36:05,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> SPLIT_Pag6_VOLVO_TRUCKS.pdf,VOLVO_TRUCKS,7360166,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\Volvo_Albaranes\2026-01-21_7360166.pdf
+2026-01-26 13:36:05,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> SPLIT_Pag7_VOLVO_TRUCKS.pdf,VOLVO_TRUCKS,7360181,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\Volvo_Albaranes\2026-01-21_7360181.pdf
+2026-01-26 13:36:05,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> SPLIT_Pag8_RS_TURIA.pdf,RS_TURIA,26009170,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\RsTuria_Albaranes\2026-01-21_26009170.pdf
+2026-01-26 13:36:05,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> SPLIT_Pag9_RS_TURIA.pdf,RS_TURIA,26008535,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\RsTuria_Albaranes\2026-01-20_26008535.pdf
+2026-01-26 13:40:39,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> SPLIT_Pag0_HNTOOLS.pdf,HNTOOLS,2600630,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\HnTools_Albaranes\2026-01-26_2600630_DUPLICADO_bf50.pdf
+2026-01-26 13:40:39,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> SPLIT_Pag1_HNTOOLS.pdf,HNTOOLS,2600847,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\HnTools_Albaranes\2026-01-26_2600847_DUPLICADO_0a8f.pdf
+2026-01-26 13:40:39,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> SPLIT_Pag2_CBM_IBERICA.pdf,CBM_IBERICA,4953815,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\CBM_Albaranes\2026-01-20_4953815_DUPLICADO_4ab4.pdf
+2026-01-26 13:40:39,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> SPLIT_Pag3_CBM_IBERICA.pdf,CBM_IBERICA,4953804,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\CBM_Albaranes\2026-01-20_4953804_DUPLICADO_0c48.pdf
+2026-01-26 13:40:39,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> SPLIT_Pag4_EUROPART.pdf,EUROPART,N/A,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\Revision_Manual\SPLIT_Pag4_EUROPART_DUPLICADO_0ad8.pdf
+2026-01-26 13:40:39,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> SPLIT_Pag5_EUROPART.pdf,EUROPART,02AL1318,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\Europart_Albaranes\2026-01-20_02AL1318_DUPLICADO_53f7.pdf
+2026-01-26 13:40:39,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> SPLIT_Pag6_VOLVO_TRUCKS.pdf,VOLVO_TRUCKS,7360166,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\Volvo_Albaranes\2026-01-21_7360166_DUPLICADO_b4f1.pdf
+2026-01-26 13:40:39,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> SPLIT_Pag7_VOLVO_TRUCKS.pdf,VOLVO_TRUCKS,7360181,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\Volvo_Albaranes\2026-01-21_7360181_DUPLICADO_39e8.pdf
+2026-01-26 13:40:39,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> SPLIT_Pag8_RS_TURIA.pdf,RS_TURIA,26009170,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\RsTuria_Albaranes\2026-01-21_26009170_DUPLICADO_dd53.pdf
+2026-01-26 13:40:39,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> SPLIT_Pag9_RS_TURIA.pdf,RS_TURIA,26008535,OK,C:\Users\marius.ion\Documents\pdf_classifier_app\data\output\RsTuria_Albaranes\2026-01-20_26008535_DUPLICADO_a6ca.pdf
+2026-01-26 15:59:30,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag0_HNTOOLS.pdf,HNTOOLS,2600630,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\HnTools_Albaranes\2026-01-26_2600630.pdf
+2026-01-26 15:59:30,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag1_HNTOOLS.pdf,HNTOOLS,2600847,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\HnTools_Albaranes\2026-01-26_2600847.pdf
+2026-01-26 15:59:30,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag2_CBM_IBERICA.pdf,CBM_IBERICA,4953815115,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\CBM_Albaranes\2026-01-20_4953815115.pdf
+2026-01-26 15:59:30,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag3_CBM_IBERICA.pdf,CBM_IBERICA,4953804,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\CBM_Albaranes\2026-01-20_4953804_DUPLICADO_27ed.pdf
+2026-01-26 15:59:30,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag4_EUROPART.pdf,EUROPART,N/A,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\Revision_Manual\TEMP_Pag4_EUROPART_DUPLICADO_a1c2.pdf
+2026-01-26 15:59:30,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag5_EUROPART.pdf,EUROPART,02AL1318,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\Europart_Albaranes\2026-01-20_02AL1318_DUPLICADO_b5a8.pdf
+2026-01-26 15:59:30,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag6_VOLVO_TRUCKS.pdf,VOLVO_TRUCKS,7360166,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\Volvo_Albaranes\2026-01-21_7360166_DUPLICADO_0d3b.pdf
+2026-01-26 15:59:30,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag7_VOLVO_TRUCKS.pdf,VOLVO_TRUCKS,7360181,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\Volvo_Albaranes\2026-01-21_7360181_DUPLICADO_f7b3.pdf
+2026-01-26 15:59:30,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag8_RS_TURIA.pdf,RS_TURIA,26009170,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\RsTuria_Albaranes\2026-01-21_26009170_DUPLICADO_891a.pdf
+2026-01-26 15:59:30,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag9_RS_TURIA.pdf,RS_TURIA,26008535,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\RsTuria_Albaranes\2026-01-20_26008535_DUPLICADO_9571.pdf
+2026-01-26 16:01:10,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag0_HNTOOLS.pdf,HNTOOLS,2600630,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\HnTools_Albaranes\2026-01-26_2600630_DUPLICADO_1f0f.pdf
+2026-01-26 16:01:10,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag1_HNTOOLS.pdf,HNTOOLS,2600847,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\HnTools_Albaranes\2026-01-26_2600847_DUPLICADO_54ba.pdf
+2026-01-26 16:01:10,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag2_CBM_IBERICA.pdf,CBM_IBERICA,495381,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\CBM_Albaranes\2026-01-20_495381.pdf
+2026-01-26 16:01:11,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag3_CBM_IBERICA.pdf,CBM_IBERICA,495380,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\CBM_Albaranes\2026-01-20_495380.pdf
+2026-01-26 16:01:11,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag4_EUROPART.pdf,EUROPART,N/A,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\Revision_Manual\TEMP_Pag4_EUROPART_DUPLICADO_0510.pdf
+2026-01-26 16:01:11,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag5_EUROPART.pdf,EUROPART,02AL1318,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\Europart_Albaranes\2026-01-20_02AL1318_DUPLICADO_43fb.pdf
+2026-01-26 16:01:11,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag6_VOLVO_TRUCKS.pdf,VOLVO_TRUCKS,7360166,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\Volvo_Albaranes\2026-01-21_7360166_DUPLICADO_122a.pdf
+2026-01-26 16:01:11,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag7_VOLVO_TRUCKS.pdf,VOLVO_TRUCKS,7360181,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\Volvo_Albaranes\2026-01-21_7360181_DUPLICADO_ad17.pdf
+2026-01-26 16:01:11,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag8_RS_TURIA.pdf,RS_TURIA,26009170,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\RsTuria_Albaranes\2026-01-21_26009170_DUPLICADO_5947.pdf
+2026-01-26 16:01:11,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag9_RS_TURIA.pdf,RS_TURIA,26008535,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\RsTuria_Albaranes\2026-01-20_26008535_DUPLICADO_bbb4.pdf
+2026-01-26 16:03:55,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag0_HNTOOLS.pdf,HNTOOLS,2600630,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\HnTools_Albaranes\2026-01-26_2600630_DUPLICADO_b3a7.pdf
+2026-01-26 16:03:55,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag1_HNTOOLS.pdf,HNTOOLS,2600847,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\HnTools_Albaranes\2026-01-26_2600847_DUPLICADO_512e.pdf
+2026-01-26 16:03:55,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag2_CBM_IBERICA.pdf,CBM_IBERICA,4953815,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\CBM_Albaranes\2026-01-20_4953815_DUPLICADO_2c18.pdf
+2026-01-26 16:03:55,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag3_CBM_IBERICA.pdf,CBM_IBERICA,4953804,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\CBM_Albaranes\2026-01-20_4953804_DUPLICADO_02b4.pdf
+2026-01-26 16:03:55,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag4_EUROPART.pdf,EUROPART,N/A,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\Revision_Manual\TEMP_Pag4_EUROPART_DUPLICADO_ff0c.pdf
+2026-01-26 16:03:55,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag5_EUROPART.pdf,EUROPART,02AL1318,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\Europart_Albaranes\2026-01-20_02AL1318_DUPLICADO_74a7.pdf
+2026-01-26 16:03:55,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag6_VOLVO_TRUCKS.pdf,VOLVO_TRUCKS,7360166,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\Volvo_Albaranes\2026-01-21_7360166_DUPLICADO_35fb.pdf
+2026-01-26 16:03:55,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag7_VOLVO_TRUCKS.pdf,VOLVO_TRUCKS,7360181,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\Volvo_Albaranes\2026-01-21_7360181_DUPLICADO_4f88.pdf
+2026-01-26 16:03:55,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag8_RS_TURIA.pdf,RS_TURIA,26009170,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\RsTuria_Albaranes\2026-01-21_26009170_DUPLICADO_b9b0.pdf
+2026-01-26 16:03:55,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag9_RS_TURIA.pdf,RS_TURIA,26008535,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\RsTuria_Albaranes\2026-01-20_26008535_DUPLICADO_0b6b.pdf
+2026-01-26 16:07:21,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag0_HNTOOLS.pdf,HNTOOLS,2600630,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\HnTools_Albaranes\2026-01-26_2600630.pdf
+2026-01-26 16:07:21,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag1_HNTOOLS.pdf,HNTOOLS,2600847,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\HnTools_Albaranes\2026-01-26_2600847.pdf
+2026-01-26 16:07:21,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag2_CBM_IBERICA.pdf,CBM_IBERICA,4953815,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\CBM_Albaranes\2026-01-20_4953815.pdf
+2026-01-26 16:07:21,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag3_CBM_IBERICA.pdf,CBM_IBERICA,4953804,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\CBM_Albaranes\2026-01-20_4953804.pdf
+2026-01-26 16:07:21,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag4_EUROPART.pdf,EUROPART,N/A,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\Revision_Manual\TEMP_Pag4_EUROPART.pdf
+2026-01-26 16:07:21,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag5_EUROPART.pdf,EUROPART,02AL1318,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\Europart_Albaranes\2026-01-20_02AL1318.pdf
+2026-01-26 16:07:21,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag6_VOLVO_TRUCKS.pdf,VOLVO_TRUCKS,7360166,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\Volvo_Albaranes\2026-01-21_7360166.pdf
+2026-01-26 16:07:21,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag7_VOLVO_TRUCKS.pdf,VOLVO_TRUCKS,7360181,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\Volvo_Albaranes\2026-01-21_7360181.pdf
+2026-01-26 16:07:21,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag8_RS_TURIA.pdf,RS_TURIA,26009170,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\RsTuria_Albaranes\2026-01-21_26009170.pdf
+2026-01-26 16:07:21,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag9_RS_TURIA.pdf,RS_TURIA,26008535,OK,C:\Users\Marius\PycharmProjects\pdf_classifier_app\data\output\RsTuria_Albaranes\2026-01-20_26008535.pdf
+2026-01-27 17:12:35,2026-01-20_02AL1318.pdf->TEMP_Pag0_EUROPART.pdf,EUROPART,02AL1318,OK,C:/Users/Marius/Downloads\Europart_Albaranes\2026-01-20_02AL1318.pdf
+2026-01-27 17:12:44,2026-01-20_02AL1318.pdf->TEMP_Pag0_EUROPART.pdf,EUROPART,02AL1318,OK,C:/Users/Marius/Downloads\Europart_Albaranes\2026-01-20_02AL1318_DUPLICADO_d33d.pdf
+2026-01-27 17:12:46,2026-01-20_02AL1318.pdf->TEMP_Pag0_EUROPART.pdf,EUROPART,02AL1318,OK,C:/Users/Marius/Downloads\Europart_Albaranes\2026-01-20_02AL1318_DUPLICADO_7948.pdf
+2026-01-27 17:12:46,2026-01-20_02AL1318.pdf->TEMP_Pag0_EUROPART.pdf,EUROPART,02AL1318,OK,C:/Users/Marius/Downloads\Europart_Albaranes\2026-01-20_02AL1318_DUPLICADO_aa37.pdf
+2026-01-27 17:12:47,2026-01-20_02AL1318.pdf->TEMP_Pag0_EUROPART.pdf,EUROPART,02AL1318,OK,C:/Users/Marius/Downloads\Europart_Albaranes\2026-01-20_02AL1318_DUPLICADO_20a3.pdf
+2026-01-27 17:13:09,2026-01-20_02AL1318.pdf->TEMP_Pag0_EUROPART.pdf,EUROPART,02AL1318,OK,C:/Users/Marius/Downloads\Europart_Albaranes\2026-01-20_02AL1318_DUPLICADO_af1c.pdf
+2026-01-27 19:02:16,2026-01-20_02AL1318.pdf -> TEMP_Pag0_EUROPART.pdf,EUROPART,02AL1318,OK,C:/Users/Marius/Downloads/borrar\Europart_Albaranes\2026-01-20_02AL1318.pdf
+2026-01-27 19:03:20,2026-01-20_02AL1318.pdf -> TEMP_Pag0_EUROPART.pdf,EUROPART,02AL1318,OK,C:\Users\Marius\Downloads\borrar\Europart_Albaranes\2026-01-20_02AL1318_DUPLICADO_effa.pdf
+2026-01-27 19:05:14,2026-01-20_02AL1318.pdf -> TEMP_Pag0_EUROPART.pdf,EUROPART,02AL1318,OK,C:/Users/Marius/Downloads/borrar\Europart_Albaranes\2026-01-20_02AL1318_DUPLICADO_0c23.pdf
+2026-01-27 19:05:14,2026-01-20_02AL1318_DUPLICADO_effa.pdf -> TEMP_Pag0_EUROPART.pdf,EUROPART,02AL1318,OK,C:/Users/Marius/Downloads/borrar\Europart_Albaranes\2026-01-20_02AL1318_DUPLICADO_ffa7.pdf
+2026-01-27 19:10:28,2026-01-20_02AL1318.pdf -> TEMP_Pag0_EUROPART.pdf,EUROPART,02AL1318,OK,C:\Users\Marius\Downloads\borrar\Europart_Albaranes\2026-01-20_02AL1318_DUPLICADO_20de.pdf
+2026-01-27 19:10:28,2026-01-20_02AL1318_DUPLICADO_0c23.pdf -> TEMP_Pag0_EUROPART.pdf,EUROPART,02AL1318,OK,C:\Users\Marius\Downloads\borrar\Europart_Albaranes\2026-01-20_02AL1318_DUPLICADO_492e.pdf
+2026-01-27 19:10:28,2026-01-20_02AL1318_DUPLICADO_effa.pdf -> TEMP_Pag0_EUROPART.pdf,EUROPART,02AL1318,OK,C:\Users\Marius\Downloads\borrar\Europart_Albaranes\2026-01-20_02AL1318_DUPLICADO_8c36.pdf
+2026-01-27 19:10:28,2026-01-20_02AL1318_DUPLICADO_ffa7.pdf -> TEMP_Pag0_EUROPART.pdf,EUROPART,02AL1318,OK,C:\Users\Marius\Downloads\borrar\Europart_Albaranes\2026-01-20_02AL1318_DUPLICADO_69ba.pdf
+2026-01-27 19:13:54,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag0_HNTOOLS.pdf,HNTOOLS,2600630,OK,C:\Users\Marius\Downloads\borrar\HnTools_Albaranes\2026-01-27_2600630.pdf
+2026-01-27 19:13:54,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag1_HNTOOLS.pdf,HNTOOLS,2600847,OK,C:\Users\Marius\Downloads\borrar\HnTools_Albaranes\2026-01-27_2600847.pdf
+2026-01-27 19:13:54,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag2_CBM_IBERICA.pdf,CBM_IBERICA,4953815,OK,C:\Users\Marius\Downloads\borrar\CBM_Albaranes\2026-01-20_4953815.pdf
+2026-01-27 19:13:54,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag3_CBM_IBERICA.pdf,CBM_IBERICA,4953804,OK,C:\Users\Marius\Downloads\borrar\CBM_Albaranes\2026-01-20_4953804.pdf
+2026-01-27 19:13:54,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag4_EUROPART.pdf,EUROPART,N/A,OK,C:\Users\Marius\Downloads\borrar\Revision_Manual\TEMP_Pag4_EUROPART.pdf
+2026-01-27 19:13:54,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag5_EUROPART.pdf,EUROPART,02AL1318,OK,C:\Users\Marius\Downloads\borrar\Europart_Albaranes\2026-01-20_02AL1318.pdf
+2026-01-27 19:13:54,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag6_VOLVO_TRUCKS.pdf,VOLVO_TRUCKS,7360166,OK,C:\Users\Marius\Downloads\borrar\Volvo_Albaranes\2026-01-21_7360166.pdf
+2026-01-27 19:13:54,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag7_VOLVO_TRUCKS.pdf,VOLVO_TRUCKS,7360181,OK,C:\Users\Marius\Downloads\borrar\Volvo_Albaranes\2026-01-21_7360181.pdf
+2026-01-27 19:13:54,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag8_RS_TURIA.pdf,RS_TURIA,26009170,OK,C:\Users\Marius\Downloads\borrar\RsTuria_Albaranes\2026-01-21_26009170.pdf
+2026-01-27 19:13:54,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag9_RS_TURIA.pdf,RS_TURIA,26008535,OK,C:\Users\Marius\Downloads\borrar\RsTuria_Albaranes\2026-01-20_26008535.pdf
+2026-01-27 19:14:20,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag0_HNTOOLS.pdf,HNTOOLS,2600630,OK,C:\Users\Marius\Downloads\borrar\HnTools_Albaranes\2026-01-27_2600630_DUPLICADO_3763.pdf
+2026-01-27 19:14:20,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag1_HNTOOLS.pdf,HNTOOLS,2600847,OK,C:\Users\Marius\Downloads\borrar\HnTools_Albaranes\2026-01-27_2600847_DUPLICADO_9e87.pdf
+2026-01-27 19:14:20,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag2_CBM_IBERICA.pdf,CBM_IBERICA,4953815,OK,C:\Users\Marius\Downloads\borrar\CBM_Albaranes\2026-01-20_4953815_DUPLICADO_ffaa.pdf
+2026-01-27 19:14:20,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag3_CBM_IBERICA.pdf,CBM_IBERICA,4953804,OK,C:\Users\Marius\Downloads\borrar\CBM_Albaranes\2026-01-20_4953804_DUPLICADO_bc09.pdf
+2026-01-27 19:14:20,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag4_EUROPART.pdf,EUROPART,N/A,OK,C:\Users\Marius\Downloads\borrar\Revision_Manual\TEMP_Pag4_EUROPART_DUPLICADO_50e6.pdf
+2026-01-27 19:14:20,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag5_EUROPART.pdf,EUROPART,02AL1318,OK,C:\Users\Marius\Downloads\borrar\Europart_Albaranes\2026-01-20_02AL1318_DUPLICADO_b851.pdf
+2026-01-27 19:14:20,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag6_VOLVO_TRUCKS.pdf,VOLVO_TRUCKS,7360166,OK,C:\Users\Marius\Downloads\borrar\Volvo_Albaranes\2026-01-21_7360166_DUPLICADO_355d.pdf
+2026-01-27 19:14:20,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag7_VOLVO_TRUCKS.pdf,VOLVO_TRUCKS,7360181,OK,C:\Users\Marius\Downloads\borrar\Volvo_Albaranes\2026-01-21_7360181_DUPLICADO_d858.pdf
+2026-01-27 19:14:20,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag8_RS_TURIA.pdf,RS_TURIA,26009170,OK,C:\Users\Marius\Downloads\borrar\RsTuria_Albaranes\2026-01-21_26009170_DUPLICADO_7db6.pdf
+2026-01-27 19:14:20,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> TEMP_Pag9_RS_TURIA.pdf,RS_TURIA,26008535,OK,C:\Users\Marius\Downloads\borrar\RsTuria_Albaranes\2026-01-20_26008535_DUPLICADO_4f26.pdf
+2026-01-27 21:11:06,Volvo_NO_ocr.pdf -> TEMP_Pag0_Desconocido.pdf,VOLVO_TRUCKS,6363017,OK,C:\Users\Marius\Downloads\Volvo_Albaranes\2026-01-27_6363017.pdf
+2026-01-27 21:11:55,MAN_OCR.pdf -> TEMP_Pag0_Desconocido.pdf,,N/A,OK,C:\Users\Marius\Downloads\Revision_Manual\TEMP_Pag0_Desconocido.pdf
+2026-01-27 21:12:06,MAN_OCR.pdf -> TEMP_Pag0_Desconocido.pdf,,N/A,OK,C:\Users\Marius\Downloads\Revision_Manual\TEMP_Pag0_Desconocido_DUPLICADO_dbf7.pdf
+2026-01-28 07:37:02,hnsi.pdf -> TEMP_Pag0_HNTOOLS.pdf,HNTOOLS,2523949,OK,C:\Users\marius.ion\Downloads\HnTools_Albaranes\2026-01-28_2523949.pdf
+2026-01-28 07:37:06,hnsi.pdf -> TEMP_Pag0_HNTOOLS.pdf,HNTOOLS,2523949,OK,C:\Users\marius.ion\Downloads\HnTools_Albaranes\2026-01-28_2523949_DUPLICADO_df39.pdf
+2026-02-03 06:34:15,10NoOCR.pdf -> SPLIT_Pag0_HNTOOLS.pdf,HNTOOLS,2600630,OK,C:\Users\marius.ion\Downloads\test\HnTools_Albaranes\2026-01-15_2600630.pdf
+2026-02-03 06:34:16,10NoOCR.pdf -> SPLIT_Pag1_HNTOOLS.pdf,HNTOOLS,2600847,OK,C:\Users\marius.ion\Downloads\test\HnTools_Albaranes\2026-01-19_2600847.pdf
+2026-02-03 06:34:17,10NoOCR.pdf -> SPLIT_Pag2_CBM_IBERICA.pdf,CBM_IBERICA,N/A,OK,C:\Users\marius.ion\Downloads\test\Revision_Manual\SPLIT_Pag2_CBM_IBERICA.pdf
+2026-02-03 06:34:18,10NoOCR.pdf -> SPLIT_Pag3_CBM_IBERICA.pdf,CBM_IBERICA,N/A,OK,C:\Users\marius.ion\Downloads\test\Revision_Manual\SPLIT_Pag3_CBM_IBERICA.pdf
+2026-02-03 06:34:19,10NoOCR.pdf -> SPLIT_Pag4_EUROPART.pdf,,N/A,OK,C:\Users\marius.ion\Downloads\test\Revision_Manual\SPLIT_Pag4_EUROPART.pdf
+2026-02-03 06:34:20,10NoOCR.pdf -> SPLIT_Pag5_EUROPART.pdf,EUROPART,N/A,OK,C:\Users\marius.ion\Downloads\test\Revision_Manual\SPLIT_Pag5_EUROPART.pdf
+2026-02-03 06:34:21,10NoOCR.pdf -> SPLIT_Pag6_VOLVO_TRUCKS.pdf,VOLVO_TRUCKS,N/A,OK,C:\Users\marius.ion\Downloads\test\Revision_Manual\SPLIT_Pag6_VOLVO_TRUCKS.pdf
+2026-02-03 06:34:22,10NoOCR.pdf -> SPLIT_Pag7_VOLVO_TRUCKS.pdf,VOLVO_TRUCKS,7360181,OK,C:\Users\marius.ion\Downloads\test\Volvo_Albaranes\2026-01-21_7360181.pdf
+2026-02-03 06:34:22,10NoOCR.pdf -> SPLIT_Pag8_RS_TURIA.pdf,RS_TURIA,AV26009170,OK,C:\Users\marius.ion\Downloads\test\RsTuria_Albaranes\2026-01-21_AV26009170.pdf
+2026-02-03 06:34:23,10NoOCR.pdf -> SPLIT_Pag9_RS_TURIA.pdf,RS_TURIA,AV26008535,OK,C:\Users\marius.ion\Downloads\test\RsTuria_Albaranes\2026-01-20_AV26008535.pdf
+2026-02-03 06:36:29,10NoOCR.pdf -> SPLIT_Pag0_HNTOOLS.pdf,HNTOOLS,2600630,OK,C:\Users\marius.ion\Downloads\test\HnTools_Albaranes\2026-01-15_2600630.pdf
+2026-02-03 06:36:30,10NoOCR.pdf -> SPLIT_Pag1_HNTOOLS.pdf,HNTOOLS,2600847,OK,C:\Users\marius.ion\Downloads\test\HnTools_Albaranes\2026-01-19_2600847.pdf
+2026-02-03 06:36:31,10NoOCR.pdf -> SPLIT_Pag2_CBM_IBERICA.pdf,CBM_IBERICA,N/A,OK,C:\Users\marius.ion\Downloads\test\Revision_Manual\SPLIT_Pag2_CBM_IBERICA.pdf
+2026-02-03 06:36:32,10NoOCR.pdf -> SPLIT_Pag3_CBM_IBERICA.pdf,CBM_IBERICA,N/A,OK,C:\Users\marius.ion\Downloads\test\Revision_Manual\SPLIT_Pag3_CBM_IBERICA.pdf
+2026-02-03 06:36:33,10NoOCR.pdf -> SPLIT_Pag4_EUROPART.pdf,,N/A,OK,C:\Users\marius.ion\Downloads\test\Revision_Manual\SPLIT_Pag4_EUROPART.pdf
+2026-02-03 06:36:33,10NoOCR.pdf -> SPLIT_Pag5_EUROPART.pdf,EUROPART,N/A,OK,C:\Users\marius.ion\Downloads\test\Revision_Manual\SPLIT_Pag5_EUROPART.pdf
+2026-02-03 06:36:34,10NoOCR.pdf -> SPLIT_Pag6_VOLVO_TRUCKS.pdf,VOLVO_TRUCKS,N/A,OK,C:\Users\marius.ion\Downloads\test\Revision_Manual\SPLIT_Pag6_VOLVO_TRUCKS.pdf
+2026-02-03 06:36:35,10NoOCR.pdf -> SPLIT_Pag7_VOLVO_TRUCKS.pdf,VOLVO_TRUCKS,7360181,OK,C:\Users\marius.ion\Downloads\test\Volvo_Albaranes\2026-01-21_7360181.pdf
+2026-02-03 06:36:36,10NoOCR.pdf -> SPLIT_Pag8_RS_TURIA.pdf,RS_TURIA,AV26009170,OK,C:\Users\marius.ion\Downloads\test\RsTuria_Albaranes\2026-01-21_AV26009170.pdf
+2026-02-03 06:36:37,10NoOCR.pdf -> SPLIT_Pag9_RS_TURIA.pdf,RS_TURIA,AV26008535,OK,C:\Users\marius.ion\Downloads\test\RsTuria_Albaranes\2026-01-20_AV26008535.pdf
+2026-02-03 06:41:19,10NoOCR.pdf -> SPLIT_Pag0_HNTOOLS.pdf,HNTOOLS,N/A,OK,C:\Users\marius.ion\Downloads\test\Revision_Manual\SPLIT_Pag0_HNTOOLS.pdf
+2026-02-03 06:41:19,10NoOCR.pdf -> SPLIT_Pag1_HNTOOLS.pdf,HNTOOLS,N/A,OK,C:\Users\marius.ion\Downloads\test\Revision_Manual\SPLIT_Pag1_HNTOOLS.pdf
+2026-02-03 06:41:19,10NoOCR.pdf -> SPLIT_Pag2_CBM_IBERICA.pdf,CBM_IBERICA,4953815,OK,C:\Users\marius.ion\Downloads\test\CBM_Albaranes\2026-01-20_4953815.pdf
+2026-02-03 06:41:19,10NoOCR.pdf -> SPLIT_Pag3_CBM_IBERICA.pdf,CBM_IBERICA,4953804,OK,C:\Users\marius.ion\Downloads\test\CBM_Albaranes\2026-01-20_4953804.pdf
+2026-02-03 06:41:19,10NoOCR.pdf -> SPLIT_Pag4_EUROPART.pdf,EUROPART,N/A,OK,C:\Users\marius.ion\Downloads\test\Revision_Manual\SPLIT_Pag4_EUROPART_DUPLICADO_c783.pdf
+2026-02-03 06:41:19,10NoOCR.pdf -> SPLIT_Pag5_EUROPART.pdf,EUROPART,02AL1318,OK,C:\Users\marius.ion\Downloads\test\Europart_Albaranes\2026-01-20_02AL1318.pdf
+2026-02-03 06:41:19,10NoOCR.pdf -> SPLIT_Pag6_VOLVO_TRUCKS.pdf,VOLVO_TRUCKS,7360166,OK,C:\Users\marius.ion\Downloads\test\Volvo_Albaranes\2026-01-21_7360166.pdf
+2026-02-03 06:41:19,10NoOCR.pdf -> SPLIT_Pag7_VOLVO_TRUCKS.pdf,VOLVO_TRUCKS,7360181,OK,C:\Users\marius.ion\Downloads\test\Volvo_Albaranes\2026-01-21_7360181_DUPLICADO_fac1.pdf
+2026-02-03 06:41:19,10NoOCR.pdf -> SPLIT_Pag8_RS_TURIA.pdf,RS_TURIA,AV26009170,OK,C:\Users\marius.ion\Downloads\test\RsTuria_Albaranes\2026-01-21_AV26009170_DUPLICADO_0111.pdf
+2026-02-03 06:41:19,10NoOCR.pdf -> SPLIT_Pag9_RS_TURIA.pdf,RS_TURIA,AV26008535,OK,C:\Users\marius.ion\Downloads\test\RsTuria_Albaranes\2026-01-20_AV26008535_DUPLICADO_7233.pdf
+2026-02-03 06:41:35,10NoOCR.pdf -> SPLIT_Pag0_HNTOOLS.pdf,HNTOOLS,2600630,OK,C:\Users\marius.ion\Downloads\test\HnTools_Albaranes\2026-01-15_2600630_DUPLICADO_5e59.pdf
+2026-02-03 06:41:36,10NoOCR.pdf -> SPLIT_Pag1_HNTOOLS.pdf,HNTOOLS,2600847,OK,C:\Users\marius.ion\Downloads\test\HnTools_Albaranes\2026-01-19_2600847_DUPLICADO_cd4c.pdf
+2026-02-03 06:41:37,10NoOCR.pdf -> SPLIT_Pag2_CBM_IBERICA.pdf,CBM_IBERICA,4953815,OK,C:\Users\marius.ion\Downloads\test\CBM_Albaranes\2026-01-20_4953815_DUPLICADO_3bde.pdf
+2026-02-03 06:41:37,10NoOCR.pdf -> SPLIT_Pag3_CBM_IBERICA.pdf,CBM_IBERICA,N/A,OK,C:\Users\marius.ion\Downloads\test\Revision_Manual\SPLIT_Pag3_CBM_IBERICA_DUPLICADO_2408.pdf
+2026-02-03 06:41:38,10NoOCR.pdf -> SPLIT_Pag4_EUROPART.pdf,EUROPART,N/A,OK,C:\Users\marius.ion\Downloads\test\Revision_Manual\SPLIT_Pag4_EUROPART_DUPLICADO_a759.pdf
+2026-02-03 06:41:39,10NoOCR.pdf -> SPLIT_Pag5_EUROPART.pdf,EUROPART,N/A,OK,C:\Users\marius.ion\Downloads\test\Revision_Manual\SPLIT_Pag5_EUROPART_DUPLICADO_9c9d.pdf
+2026-02-03 06:41:40,10NoOCR.pdf -> SPLIT_Pag6_VOLVO_TRUCKS.pdf,VOLVO_TRUCKS,7360166,OK,C:\Users\marius.ion\Downloads\test\Volvo_Albaranes\2026-02-03_7360166.pdf
+2026-02-03 06:41:41,10NoOCR.pdf -> SPLIT_Pag7_VOLVO_TRUCKS.pdf,VOLVO_TRUCKS,N/A,OK,C:\Users\marius.ion\Downloads\test\Revision_Manual\SPLIT_Pag7_VOLVO_TRUCKS.pdf
+2026-02-03 06:41:42,10NoOCR.pdf -> SPLIT_Pag8_RS_TURIA.pdf,RS_TURIA,AV26009170,OK,C:\Users\marius.ion\Downloads\test\RsTuria_Albaranes\2026-01-21_AV26009170_DUPLICADO_e554.pdf
+2026-02-03 06:41:43,10NoOCR.pdf -> SPLIT_Pag9_RS_TURIA.pdf,RS_TURIA,AV26008535,OK,C:\Users\marius.ion\Downloads\test\RsTuria_Albaranes\2026-01-20_AV26008535_DUPLICADO_acda.pdf
+2026-02-03 15:39:13,10p.pdf -> SPLIT_Pag0_HNTOOLS.pdf,HNTOOLS,2600630,OK,C:\Users\Marius\Downloads\test10p\HnTools_Albaranes\2026-01-15_2600630.pdf
+2026-02-03 15:39:14,10p.pdf -> SPLIT_Pag1_HNTOOLS.pdf,HNTOOLS,2600847,OK,C:\Users\Marius\Downloads\test10p\HnTools_Albaranes\2026-01-19_2600847.pdf
+2026-02-03 15:39:14,10p.pdf -> SPLIT_Pag2_CBM_IBERICA.pdf,CBM_IBERICA,4953815,OK,C:\Users\Marius\Downloads\test10p\CBM_Albaranes\2026-01-20_4953815.pdf
+2026-02-03 15:39:15,10p.pdf -> SPLIT_Pag3_CBM_IBERICA.pdf,CBM_IBERICA,4953804,OK,C:\Users\Marius\Downloads\test10p\CBM_Albaranes\2026-01-20_4953804.pdf
+2026-02-03 15:39:16,10p.pdf -> SPLIT_Pag4_EUROPART.pdf,EUROPART,02AL647,OK,C:\Users\Marius\Downloads\test10p\Europart_Albaranes\2026-01-12_02AL647.pdf
+2026-02-03 15:39:17,10p.pdf -> SPLIT_Pag5_EUROPART.pdf,EUROPART,02AL1318,OK,C:\Users\Marius\Downloads\test10p\Europart_Albaranes\2026-01-20_02AL1318.pdf
+2026-02-03 15:39:18,10p.pdf -> SPLIT_Pag6_VOLVO_TRUCKS.pdf,VOLVO_TRUCKS,7360166,OK,C:\Users\Marius\Downloads\test10p\Volvo_Albaranes\2026-01-21_7360166.pdf
+2026-02-03 15:39:19,10p.pdf -> SPLIT_Pag7_VOLVO_TRUCKS.pdf,VOLVO_TRUCKS,7360181,OK,C:\Users\Marius\Downloads\test10p\Volvo_Albaranes\2026-01-21_7360181.pdf
+2026-02-03 15:39:19,10p.pdf -> SPLIT_Pag8_RS_TURIA.pdf,RS_TURIA,AV26009170,OK,C:\Users\Marius\Downloads\test10p\RsTuria_Albaranes\2026-01-21_AV26009170.pdf
+2026-02-03 15:39:20,10p.pdf -> SPLIT_Pag9_RS_TURIA.pdf,RS_TURIA,AV26008535,OK,C:\Users\Marius\Downloads\test10p\RsTuria_Albaranes\2026-01-20_AV26008535.pdf
+2026-02-03 15:39:24,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1303_001.pdf -> SPLIT_Pag0_EUROPART.pdf,EUROPART,02AL329,OK,C:\Users\Marius\Downloads\test10p\Europart_Albaranes\2026-01-08_02AL329.pdf
+2026-02-03 15:39:25,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1310_001.pdf -> SPLIT_Pag0_Desconocido.pdf,,N/A,OK,C:\Users\Marius\Downloads\test10p\Revision_Manual\SPLIT_Pag0_Desconocido.pdf
+2026-02-03 15:39:25,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1312_001.pdf -> SPLIT_Pag0_Desconocido.pdf,,N/A,OK,C:\Users\Marius\Downloads\test10p\Revision_Manual\SPLIT_Pag0_Desconocido_DUPLICADO_f5f3.pdf
+2026-02-03 15:39:28,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1333_001.pdf -> SPLIT_Pag0_GLOBAL_PARTS.pdf,GLOBAL_PARTS,0100001115,OK,C:\Users\Marius\Downloads\test10p\GlobalParts_Albaranes\2026-01-14_0100001115.pdf
+2026-02-03 15:39:29,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1386_001.pdf -> SPLIT_Pag0_VOLVO_TRUCKS.pdf,VOLVO_TRUCKS,7360167,OK,C:\Users\Marius\Downloads\test10p\Volvo_Albaranes\2026-01-20_7360167.pdf
+2026-02-03 15:39:29,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1387_001.pdf -> SPLIT_Pag0_EUROPART.pdf,EUROPART,02AL1090,OK,C:\Users\Marius\Downloads\test10p\Europart_Albaranes\2026-01-19_02AL1090.pdf
+2026-02-03 15:39:30,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1388_001.pdf -> SPLIT_Pag0_CBM_IBERICA.pdf,CBM_IBERICA,4951667,OK,C:\Users\Marius\Downloads\test10p\CBM_Albaranes\2026-01-19_4951667.pdf
+2026-02-03 15:39:31,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1392_001.pdf -> SPLIT_Pag0_HNTOOLS.pdf,HNTOOLS,2601188,OK,C:\Users\Marius\Downloads\test10p\HnTools_Albaranes\2026-01-21_2601188.pdf
+2026-02-03 15:39:32,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1393_001.pdf -> SPLIT_Pag0_HNTOOLS.pdf,HNTOOLS,2601251,OK,C:\Users\Marius\Downloads\test10p\HnTools_Albaranes\2026-01-22_2601251.pdf
+2026-02-03 15:39:33,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1394_001.pdf -> SPLIT_Pag0_GLOBAL_PARTS.pdf,GLOBAL_PARTS,N/A,OK,C:\Users\Marius\Downloads\test10p\Revision_Manual\SPLIT_Pag0_GLOBAL_PARTS.pdf
+2026-02-03 15:39:35,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> SPLIT_Pag0_HNTOOLS.pdf,HNTOOLS,2600630,OK,C:\Users\Marius\Downloads\test10p\HnTools_Albaranes\2026-01-15_2600630_DUPLICADO_0ceb.pdf
+2026-02-03 15:39:35,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> SPLIT_Pag1_HNTOOLS.pdf,HNTOOLS,2600847,OK,C:\Users\Marius\Downloads\test10p\HnTools_Albaranes\2026-01-19_2600847_DUPLICADO_01cf.pdf
+2026-02-03 15:39:36,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> SPLIT_Pag2_CBM_IBERICA.pdf,CBM_IBERICA,4953815,OK,C:\Users\Marius\Downloads\test10p\CBM_Albaranes\2026-01-20_4953815_DUPLICADO_23fc.pdf
+2026-02-03 15:39:37,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> SPLIT_Pag3_CBM_IBERICA.pdf,CBM_IBERICA,4953804,OK,C:\Users\Marius\Downloads\test10p\CBM_Albaranes\2026-01-20_4953804_DUPLICADO_e406.pdf
+2026-02-03 15:39:38,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> SPLIT_Pag4_EUROPART.pdf,EUROPART,02AL647,OK,C:\Users\Marius\Downloads\test10p\Europart_Albaranes\2026-01-12_02AL647_DUPLICADO_bf85.pdf
+2026-02-03 15:39:39,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> SPLIT_Pag5_EUROPART.pdf,EUROPART,02AL1318,OK,C:\Users\Marius\Downloads\test10p\Europart_Albaranes\2026-01-20_02AL1318_DUPLICADO_c537.pdf
+2026-02-03 15:39:39,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> SPLIT_Pag6_VOLVO_TRUCKS.pdf,VOLVO_TRUCKS,7360166,OK,C:\Users\Marius\Downloads\test10p\Volvo_Albaranes\2026-01-21_7360166_DUPLICADO_ec78.pdf
+2026-02-03 15:39:40,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> SPLIT_Pag7_VOLVO_TRUCKS.pdf,VOLVO_TRUCKS,7360181,OK,C:\Users\Marius\Downloads\test10p\Volvo_Albaranes\2026-01-21_7360181_DUPLICADO_8558.pdf
+2026-02-03 15:39:41,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> SPLIT_Pag8_RS_TURIA.pdf,RS_TURIA,AV26009170,OK,C:\Users\Marius\Downloads\test10p\RsTuria_Albaranes\2026-01-21_AV26009170_DUPLICADO_5865.pdf
+2026-02-03 15:39:42,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> SPLIT_Pag9_RS_TURIA.pdf,RS_TURIA,AV26008535,OK,C:\Users\Marius\Downloads\test10p\RsTuria_Albaranes\2026-01-20_AV26008535_DUPLICADO_0d90.pdf
+2026-02-03 15:39:46,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1411_001.pdf -> SPLIT_Pag0_WURTH.pdf,WURTH,8141776844,OK,C:\Users\Marius\Downloads\test10p\Wurth_Albaranes\2026-01-27_8141776844.pdf
+2026-02-03 15:39:47,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1411_001.pdf -> SPLIT_Pag1_WURTH.pdf,WURTH,8141411597,OK,C:\Users\Marius\Downloads\test10p\Wurth_Albaranes\2026-01-23_8141411597.pdf
+2026-02-03 15:39:48,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1411_001.pdf -> SPLIT_Pag2_WURTH.pdf,WURTH,8141278786,OK,C:\Users\Marius\Downloads\test10p\Wurth_Albaranes\2026-01-22_8141278786.pdf
+2026-02-03 15:39:49,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1411_001.pdf -> SPLIT_Pag3_WURTH.pdf,WURTH,8141680463,OK,C:\Users\Marius\Downloads\test10p\Wurth_Albaranes\2026-01-27_8141680463.pdf
+2026-02-03 15:41:51,10p.pdf -> SPLIT_Pag0_HNTOOLS.pdf,HNTOOLS,2600630,OK,C:\Users\Marius\Downloads\test10p\HnTools_Albaranes\2026-01-15_2600630.pdf
+2026-02-03 15:41:52,10p.pdf -> SPLIT_Pag1_HNTOOLS.pdf,HNTOOLS,2600847,OK,C:\Users\Marius\Downloads\test10p\HnTools_Albaranes\2026-01-19_2600847.pdf
+2026-02-03 15:41:53,10p.pdf -> SPLIT_Pag2_CBM_IBERICA.pdf,CBM_IBERICA,4953815,OK,C:\Users\Marius\Downloads\test10p\CBM_Albaranes\2026-01-20_4953815.pdf
+2026-02-03 15:41:53,10p.pdf -> SPLIT_Pag3_CBM_IBERICA.pdf,CBM_IBERICA,4953804,OK,C:\Users\Marius\Downloads\test10p\CBM_Albaranes\2026-01-20_4953804.pdf
+2026-02-03 15:41:54,10p.pdf -> SPLIT_Pag4_EUROPART.pdf,EUROPART,02AL647,OK,C:\Users\Marius\Downloads\test10p\Europart_Albaranes\2026-01-12_02AL647.pdf
+2026-02-03 15:41:55,10p.pdf -> SPLIT_Pag5_EUROPART.pdf,EUROPART,02AL1318,OK,C:\Users\Marius\Downloads\test10p\Europart_Albaranes\2026-01-20_02AL1318.pdf
+2026-02-03 15:41:56,10p.pdf -> SPLIT_Pag6_VOLVO_TRUCKS.pdf,VOLVO_TRUCKS,7360166,OK,C:\Users\Marius\Downloads\test10p\Volvo_Albaranes\2026-01-21_7360166.pdf
+2026-02-03 15:41:57,10p.pdf -> SPLIT_Pag7_VOLVO_TRUCKS.pdf,VOLVO_TRUCKS,7360181,OK,C:\Users\Marius\Downloads\test10p\Volvo_Albaranes\2026-01-21_7360181.pdf
+2026-02-03 15:41:58,10p.pdf -> SPLIT_Pag8_RS_TURIA.pdf,RS_TURIA,AV26009170,OK,C:\Users\Marius\Downloads\test10p\RsTuria_Albaranes\2026-01-21_AV26009170.pdf
+2026-02-03 15:41:58,10p.pdf -> SPLIT_Pag9_RS_TURIA.pdf,RS_TURIA,AV26008535,OK,C:\Users\Marius\Downloads\test10p\RsTuria_Albaranes\2026-01-20_AV26008535.pdf
+2026-02-03 15:42:02,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1303_001.pdf -> SPLIT_Pag0_EUROPART.pdf,EUROPART,02AL329,OK,C:\Users\Marius\Downloads\test10p\Europart_Albaranes\2026-01-08_02AL329.pdf
+2026-02-03 15:42:03,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1310_001.pdf -> SPLIT_Pag0_Desconocido.pdf,,N/A,OK,C:\Users\Marius\Downloads\test10p\Revision_Manual\SPLIT_Pag0_Desconocido.pdf
+2026-02-03 15:42:04,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1312_001.pdf -> SPLIT_Pag0_Desconocido.pdf,,N/A,OK,C:\Users\Marius\Downloads\test10p\Revision_Manual\SPLIT_Pag0_Desconocido_DUPLICADO_13c6.pdf
+2026-02-03 15:42:06,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1333_001.pdf -> SPLIT_Pag0_GLOBAL_PARTS.pdf,GLOBAL_PARTS,0100001115,OK,C:\Users\Marius\Downloads\test10p\GlobalParts_Albaranes\2026-01-14_0100001115.pdf
+2026-02-03 15:42:07,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1386_001.pdf -> SPLIT_Pag0_VOLVO_TRUCKS.pdf,VOLVO_TRUCKS,7360167,OK,C:\Users\Marius\Downloads\test10p\Volvo_Albaranes\2026-01-20_7360167.pdf
+2026-02-03 15:42:08,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1387_001.pdf -> SPLIT_Pag0_EUROPART.pdf,EUROPART,02AL1090,OK,C:\Users\Marius\Downloads\test10p\Europart_Albaranes\2026-01-19_02AL1090.pdf
+2026-02-03 15:42:09,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1388_001.pdf -> SPLIT_Pag0_CBM_IBERICA.pdf,CBM_IBERICA,4951667,OK,C:\Users\Marius\Downloads\test10p\CBM_Albaranes\2026-01-19_4951667.pdf
+2026-02-03 15:42:10,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1392_001.pdf -> SPLIT_Pag0_HNTOOLS.pdf,HNTOOLS,2601188,OK,C:\Users\Marius\Downloads\test10p\HnTools_Albaranes\2026-01-21_2601188.pdf
+2026-02-03 15:42:11,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1393_001.pdf -> SPLIT_Pag0_HNTOOLS.pdf,HNTOOLS,2601251,OK,C:\Users\Marius\Downloads\test10p\HnTools_Albaranes\2026-01-22_2601251.pdf
+2026-02-03 15:42:12,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1394_001.pdf -> SPLIT_Pag0_GLOBAL_PARTS.pdf,GLOBAL_PARTS,N/A,OK,C:\Users\Marius\Downloads\test10p\Revision_Manual\SPLIT_Pag0_GLOBAL_PARTS.pdf
+2026-02-03 15:42:14,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> SPLIT_Pag0_HNTOOLS.pdf,HNTOOLS,2600630,OK,C:\Users\Marius\Downloads\test10p\HnTools_Albaranes\2026-01-15_2600630_DUPLICADO_ca64.pdf
+2026-02-03 15:42:14,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> SPLIT_Pag1_HNTOOLS.pdf,HNTOOLS,2600847,OK,C:\Users\Marius\Downloads\test10p\HnTools_Albaranes\2026-01-19_2600847_DUPLICADO_59aa.pdf
+2026-02-03 15:42:15,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> SPLIT_Pag2_CBM_IBERICA.pdf,CBM_IBERICA,4953815,OK,C:\Users\Marius\Downloads\test10p\CBM_Albaranes\2026-01-20_4953815_DUPLICADO_c88b.pdf
+2026-02-03 15:42:16,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> SPLIT_Pag3_CBM_IBERICA.pdf,CBM_IBERICA,4953804,OK,C:\Users\Marius\Downloads\test10p\CBM_Albaranes\2026-01-20_4953804_DUPLICADO_9d77.pdf
+2026-02-03 15:42:17,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> SPLIT_Pag4_EUROPART.pdf,EUROPART,02AL647,OK,C:\Users\Marius\Downloads\test10p\Europart_Albaranes\2026-01-12_02AL647_DUPLICADO_fc41.pdf
+2026-02-03 15:42:18,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> SPLIT_Pag5_EUROPART.pdf,EUROPART,02AL1318,OK,C:\Users\Marius\Downloads\test10p\Europart_Albaranes\2026-01-20_02AL1318_DUPLICADO_e62f.pdf
+2026-02-03 15:42:19,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> SPLIT_Pag6_VOLVO_TRUCKS.pdf,VOLVO_TRUCKS,7360166,OK,C:\Users\Marius\Downloads\test10p\Volvo_Albaranes\2026-01-21_7360166_DUPLICADO_19f3.pdf
+2026-02-03 15:42:20,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> SPLIT_Pag7_VOLVO_TRUCKS.pdf,VOLVO_TRUCKS,7360181,OK,C:\Users\Marius\Downloads\test10p\Volvo_Albaranes\2026-01-21_7360181_DUPLICADO_4e9c.pdf
+2026-02-03 15:42:20,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> SPLIT_Pag8_RS_TURIA.pdf,RS_TURIA,AV26009170,OK,C:\Users\Marius\Downloads\test10p\RsTuria_Albaranes\2026-01-21_AV26009170_DUPLICADO_8ad3.pdf
+2026-02-03 15:42:21,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1395_001.pdf -> SPLIT_Pag9_RS_TURIA.pdf,RS_TURIA,AV26008535,OK,C:\Users\Marius\Downloads\test10p\RsTuria_Albaranes\2026-01-20_AV26008535_DUPLICADO_8c0f.pdf
+2026-02-03 15:42:26,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1411_001.pdf -> SPLIT_Pag0_WURTH.pdf,WURTH,8141776844,OK,C:\Users\Marius\Downloads\test10p\Wurth_Albaranes\2026-01-27_8141776844.pdf
+2026-02-03 15:42:26,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1411_001.pdf -> SPLIT_Pag1_WURTH.pdf,WURTH,8141411597,OK,C:\Users\Marius\Downloads\test10p\Wurth_Albaranes\2026-01-23_8141411597.pdf
+2026-02-03 15:42:27,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1411_001.pdf -> SPLIT_Pag2_WURTH.pdf,WURTH,8141278786,OK,C:\Users\Marius\Downloads\test10p\Wurth_Albaranes\2026-01-22_8141278786.pdf
+2026-02-03 15:42:28,SVIMPRESION19_ZARAGOZA_OFICINA TECNICA_1411_001.pdf -> SPLIT_Pag3_WURTH.pdf,WURTH,8141680463,OK,C:\Users\Marius\Downloads\test10p\Wurth_Albaranes\2026-01-27_8141680463.pdf
+2026-02-04 21:55:00,hn.pdf -> SPLIT_Pag0_HNTOOLS.pdf,HNTOOLS,2601251,OK,C:/Users/Marius/Downloads/NO_ocr\HnTools_Albaranes\2026-01-22_2601251.pdf
+2026-02-04 21:55:01,Volvo_NO_ocr.pdf -> SPLIT_Pag0_VOLVO_TRUCKS.pdf,VOLVO_TRUCKS,6363017,OK,C:/Users/Marius/Downloads/NO_ocr\Volvo_Albaranes\2026-02-04_6363017.pdf
+2026-02-05 16:33:07,hn.pdf -> SPLIT_Pag0_HNTOOLS.pdf,HNTOOLS,2601251,OK,C:/Users/Marius/Downloads/NO_ocr\HnTools_Albaranes\2026-01-22_2601251.pdf
+2026-02-05 16:33:08,Volvo_NO_ocr.pdf -> SPLIT_Pag0_VOLVO_TRUCKS.pdf,VOLVO_TRUCKS,6363017,OK,C:/Users/Marius/Downloads/NO_ocr\Volvo_Albaranes\2026-02-05_6363017.pdf
+2026-02-05 17:51:12,hn.pdf -> SPLIT_Pag0_HNTOOLS.pdf,HNTOOLS,2601251,OK,C:\Users\Marius\Downloads\NO_ocr\HnTools_Albaranes\2026-01-22_2601251.pdf
+2026-02-05 17:51:13,Volvo_NO_ocr.pdf -> SPLIT_Pag0_VOLVO_TRUCKS.pdf,VOLVO_TRUCKS,6363017,OK,C:\Users\Marius\Downloads\NO_ocr\Volvo_Albaranes\2026-02-05_6363017.pdf
+2026-02-05 17:53:51,hn.pdf -> SPLIT_Pag0_HNTOOLS.pdf,HNTOOLS,2601251,OK,C:\Users\Marius\Downloads\NO_ocr\HnTools_Albaranes\2026-01-22_2601251.pdf
+2026-02-05 17:53:52,Volvo_NO_ocr.pdf -> SPLIT_Pag0_VOLVO_TRUCKS.pdf,VOLVO_TRUCKS,6363017,OK,C:\Users\Marius\Downloads\NO_ocr\Volvo_Albaranes\2025-11-03_6363017.pdf
+2026-02-05 18:29:19,hn.pdf -> SPLIT_Pag0_HNTOOLS.pdf,HNTOOLS,2601251,OK,C:/Users/Marius/Downloads/NO_ocr\HnTools_Albaranes\2026-01-22_2601251_DUPLICADO_9eca.pdf
+2026-02-05 18:29:20,Volvo_NO_ocr.pdf -> SPLIT_Pag0_VOLVO_TRUCKS.pdf,VOLVO_TRUCKS,6363017,OK,C:/Users/Marius/Downloads/NO_ocr\Volvo_Albaranes\2025-11-03_6363017_DUPLICADO_eee6.pdf
