@@ -19,7 +19,6 @@
 // Copyright (C) 2018-2022 Albert Astals Cid <aacid@kde.org>
 // Copyright (C) 2018 Adam Reichold <adam.reichold@t-online.de>
 // Copyright (C) 2019 Volker Krause <vkrause@kde.org>
-// Copyright (C) 2024 g10 Code GmbH, Author: Sune Stolborg Vuorela <sune@vuorela.dk>
 //
 // To see a description of the changes please see the Changelog file that
 // came with your tarball or type make ChangeLog if you are building from git
@@ -37,10 +36,15 @@
 #include <memory>
 #include <string>
 #include <vector>
-#include <variant>
-#include <span>
 
 //------------------------------------------------------------------------
+
+enum UnicodeMapKind
+{
+    unicodeMapUser, // read from a file
+    unicodeMapResident, // static list of ranges
+    unicodeMapFunc // function pointer
+};
 
 typedef int (*UnicodeMapFunc)(Unicode u, char *buf, int bufSize);
 
@@ -50,11 +54,7 @@ struct UnicodeMapRange
     unsigned int code, nBytes; // first output code
 };
 
-struct UnicodeMapExt
-{
-    Unicode u; // Unicode char
-    std::vector<char> code;
-};
+struct UnicodeMapExt;
 
 //------------------------------------------------------------------------
 
@@ -66,7 +66,7 @@ public:
     static std::unique_ptr<UnicodeMap> parse(const std::string &encodingNameA);
 
     // Create a resident UnicodeMap.
-    UnicodeMap(const char *encodingNameA, bool unicodeOutA, std::span<const UnicodeMapRange> rangesA);
+    UnicodeMap(const char *encodingNameA, bool unicodeOutA, const UnicodeMapRange *rangesA, int lenA);
 
     // Create a resident UnicodeMap that uses a function instead of a
     // list of ranges.
@@ -100,9 +100,15 @@ private:
     explicit UnicodeMap(const std::string &encodingNameA);
 
     std::string encodingName;
+    UnicodeMapKind kind;
     bool unicodeOut;
-    std::variant<std::vector<UnicodeMapRange>, std::span<const UnicodeMapRange>, UnicodeMapFunc> data;
-    std::vector<UnicodeMapExt> eMaps; // (user)
+    union {
+        const UnicodeMapRange *ranges; // (user, resident)
+        UnicodeMapFunc func; // (func)
+    };
+    int len; // (user, resident)
+    UnicodeMapExt *eMaps; // (user)
+    int eMapsLen; // (user)
 };
 
 //------------------------------------------------------------------------

@@ -45,7 +45,7 @@
  *
  * Since: 0.12
  */
-#define POPPLER_MAJOR_VERSION (25)
+#define POPPLER_MAJOR_VERSION (24)
 
 /**
  * POPPLER_MINOR_VERSION:
@@ -55,7 +55,7 @@
  *
  * Since: 0.12
  */
-#define POPPLER_MINOR_VERSION (12)
+#define POPPLER_MINOR_VERSION (2)
 
 /**
  * POPPLER_MICRO_VERSION:

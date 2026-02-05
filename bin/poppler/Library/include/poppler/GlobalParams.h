@@ -13,7 +13,7 @@
 // All changes made under the Poppler project to this file are licensed
 // under GPL version 2 or later
 //
-// Copyright (C) 2005, 2007-2010, 2012, 2015, 2017-2025 Albert Astals Cid <aacid@kde.org>
+// Copyright (C) 2005, 2007-2010, 2012, 2015, 2017-2023 Albert Astals Cid <aacid@kde.org>
 // Copyright (C) 2005 Jonathan Blandford <jrb@redhat.com>
 // Copyright (C) 2006 Takashi Iwai <tiwai@suse.de>
 // Copyright (C) 2006 Kristian Høgsberg <krh@redhat.com>
@@ -29,7 +29,6 @@
 // Copyright (C) 2018, 2020 Adam Reichold <adam.reichold@t-online.de>
 // Copyright (C) 2019 Oliver Sander <oliver.sander@tu-dresden.de>
 // Copyright (C) 2023 Shivodit Gill <shivodit.gill@gmail.com>
-// Copyright (C) 2024, 2025 g10 Code GmbH, Author: Sune Stolborg Vuorela <sune@vuorela.dk>
 //
 // To see a description of the changes please see the Changelog file that
 // came with your tarball or type make ChangeLog if you are building from git
@@ -50,9 +49,7 @@
 #include <string>
 #include <memory>
 #include <mutex>
-#include <optional>
 #include <vector>
-#include <filesystem>
 
 class GooString;
 class NameToCharCode;
@@ -94,11 +91,10 @@ struct FamilyStyleFontSearchResult
 {
     FamilyStyleFontSearchResult() = default;
 
-    FamilyStyleFontSearchResult(const std::string &filepathA, int faceIndexA, bool substitutedA) : filepath(filepathA), faceIndex(faceIndexA), substituted(substitutedA) { }
+    FamilyStyleFontSearchResult(const std::string &filepathA, int faceIndexA) : filepath(filepathA), faceIndex(faceIndexA) { }
 
     std::string filepath;
     int faceIndex = 0;
-    bool substituted = false; /**True if you got something close but different*/
 };
 
 //------------------------------------------------------------------------
@@ -121,7 +117,7 @@ class POPPLER_PRIVATE_EXPORT GlobalParams
 {
 public:
     // Initialize the global parameters
-    explicit GlobalParams(const std::string &customPopplerDataDir = {});
+    explicit GlobalParams(const char *customPopplerDataDir = nullptr);
 
     ~GlobalParams();
 
@@ -144,11 +140,11 @@ public:
 
     UnicodeMap *getResidentUnicodeMap(const std::string &encodingName);
     FILE *getUnicodeMapFile(const std::string &encodingName);
-    FILE *findCMapFile(const std::string &collection, const std::string &cMapName);
-    FILE *findToUnicodeFile(const std::string &name);
-    std::optional<std::string> findFontFile(const std::string &fontName);
-    std::optional<std::string> findBase14FontFile(const GooString *base14Name, const GfxFont &font, GooString *substituteFontName = nullptr);
-    std::optional<std::string> findSystemFontFile(const GfxFont &font, SysFontType *type, int *fontNum, GooString *substituteFontName = nullptr, const GooString *base14Name = nullptr);
+    FILE *findCMapFile(const GooString *collection, const GooString *cMapName);
+    FILE *findToUnicodeFile(const GooString *name);
+    GooString *findFontFile(const std::string &fontName);
+    GooString *findBase14FontFile(const GooString *base14Name, const GfxFont *font, GooString *substituteFontName = nullptr);
+    GooString *findSystemFontFile(const GfxFont *font, SysFontType *type, int *fontNum, GooString *substituteFontName = nullptr, const GooString *base14Name = nullptr);
     FamilyStyleFontSearchResult findSystemFontFileForFamilyAndStyle(const std::string &fontFamily, const std::string &fontStyle, const std::vector<std::string> &filesToIgnore = {});
     UCharFontSearchResult findSystemFontFileForUChar(Unicode uChar, const GfxFont &fontToEmulate);
     std::string getTextEncodingName() const;
@@ -156,9 +152,9 @@ public:
     bool getProfileCommands();
     bool getErrQuiet();
 
-    std::shared_ptr<CharCodeToUnicode> getCIDToUnicode(const std::string &collection);
+    CharCodeToUnicode *getCIDToUnicode(const GooString *collection);
     const UnicodeMap *getUnicodeMap(const std::string &encodingName);
-    std::shared_ptr<CMap> getCMap(const std::string &collection, const std::string &cMapName);
+    std::shared_ptr<CMap> getCMap(const GooString *collection, const GooString *cMapName);
     const UnicodeMap *getTextEncoding();
 
     const UnicodeMap *getUtf8Map();
@@ -167,7 +163,7 @@ public:
 
     //----- functions to set parameters
     void addFontFile(const std::string &fontName, const std::string &path);
-    void setTextEncoding(const std::string &encodingName);
+    void setTextEncoding(const char *encodingName);
     void setPrintCommands(bool printCommandsA);
     void setProfileCommands(bool profileCommandsA);
     void setErrQuiet(bool errQuietA);
@@ -177,12 +173,12 @@ public:
     static bool parseYesNo2(const char *token, bool *flag);
 
 private:
-    void parseNameToUnicode(const std::filesystem::path &name);
+    void parseNameToUnicode(const GooString *name);
 
     void scanEncodingDirs();
-    void addCIDToUnicode(std::string &&collection, std::string &&fileName);
-    void addUnicodeMap(std::string &&encodingName, std::string &&fileName);
-    void addCMapDir(std::string &&collection, std::string &&dir);
+    void addCIDToUnicode(const GooString *collection, const GooString *fileName);
+    void addUnicodeMap(const GooString *encodingName, const GooString *fileName);
+    void addCMapDir(const GooString *collection, const GooString *dir);
 
     //----- static tables
 
@@ -206,7 +202,7 @@ private:
     std::unordered_map<std::string, std::string> unicodeMaps;
     // list of CMap dirs, indexed by collection
     std::unordered_multimap<std::string, std::string> cMapDirs;
-    std::vector<std::string> toUnicodeDirs; // list of ToUnicode CMap dirs
+    std::vector<GooString *> toUnicodeDirs; // list of ToUnicode CMap dirs
     bool baseFontsInitialized;
 #ifdef _WIN32
     // windows font substitutes (for CID fonts)
@@ -215,14 +211,14 @@ private:
     // font files: font name mapped to path
     std::unordered_map<std::string, std::string> fontFiles;
     SysFontList *sysFonts; // system fonts
-    std::string textEncoding; // encoding (unicodeMap) to use for text
-                              //   output
+    GooString *textEncoding; // encoding (unicodeMap) to use for text
+                             //   output
     bool printCommands; // print the drawing commands
     bool profileCommands; // profile the drawing commands
     bool errQuiet; // suppress error messages?
 
-    std::unique_ptr<CharCodeToUnicodeCache> cidToUnicodeCache;
-    std::unique_ptr<CharCodeToUnicodeCache> unicodeToUnicodeCache;
+    CharCodeToUnicodeCache *cidToUnicodeCache;
+    CharCodeToUnicodeCache *unicodeToUnicodeCache;
     UnicodeMapCache *unicodeMapCache;
     CMapCache *cMapCache;
 
@@ -232,7 +228,7 @@ private:
     mutable std::recursive_mutex unicodeMapCacheMutex;
     mutable std::recursive_mutex cMapCacheMutex;
 
-    std::string popplerDataDir;
+    const char *popplerDataDir;
 };
 
 class POPPLER_PRIVATE_EXPORT GlobalParamsIniter

@@ -6,7 +6,6 @@
  * Copyright (C) 2021, 2022, Albert Astals Cid <aacid@kde.org>
  * Copyright (C) 2022, Tobias C. Berner <tcberner@gmail.com>
  * Copyright (C) 2022, Oliver Sander <oliver.sander@tu-dresden.de>
- * Copyright (C) 2024, hugegameartgd@gmail.com
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -46,7 +45,7 @@ public:
 
 protected:
     noncopyable();
-    ~noncopyable() = default;
+    ~noncopyable();
     noncopyable &operator=(noncopyable &&other) noexcept;
 };
 
@@ -99,7 +98,7 @@ typedef unsigned int /* time_t */ time_type;
 #    pragma warning(push)
 #    pragma warning(disable : 4251) /* class 'A' needs to have dll interface for to be used by clients of class 'B'. */
 #endif
-class POPPLER_CPP_EXPORT ustring : public std::basic_string<char16_t>
+class POPPLER_CPP_EXPORT ustring : public std::basic_string<unsigned short>
 {
 public:
     ustring();

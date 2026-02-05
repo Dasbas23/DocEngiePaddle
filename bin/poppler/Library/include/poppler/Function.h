@@ -13,12 +13,11 @@
 // All changes made under the Poppler project to this file are licensed
 // under GPL version 2 or later
 //
-// Copyright (C) 2009, 2010, 2018, 2019, 2021, 2024, 2025 Albert Astals Cid <aacid@kde.org>
+// Copyright (C) 2009, 2010, 2018, 2019, 2021 Albert Astals Cid <aacid@kde.org>
 // Copyright (C) 2010 Christian Feuersänger <cfeuersaenger@googlemail.com>
 // Copyright (C) 2011 Andrea Canciani <ranma42@gmail.com>
 // Copyright (C) 2012 Thomas Freitag <Thomas.Freitag@alfa.de>
 // Copyright (C) 2012 Adam Reichold <adamreichold@myopera.com>
-// Copyright (C) 2025 g10 Code GmbH, Author: Sune Stolborg Vuorela <sune@vuorela.dk>
 //
 // To see a description of the changes please see the Changelog file that
 // came with your tarball or type make ChangeLog if you are building from git
@@ -55,23 +54,20 @@ public:
     Function &operator=(const Function &other) = delete;
 
     // Construct a function.  Returns NULL if unsuccessful.
-    static std::unique_ptr<Function> parse(Object *funcObj);
+    static Function *parse(Object *funcObj);
 
     // Initialize the entries common to all function types.
     bool init(Dict *dict);
 
-    virtual std::unique_ptr<Function> copy() const = 0;
+    virtual Function *copy() const = 0;
 
-    enum class Type
-    {
-        Identity,
-        Sampled,
-        Exponential,
-        Stitching,
-        PostScript
-    };
-
-    virtual Type getType() const = 0;
+    // Return the function type:
+    //   -1 : identity
+    //    0 : sampled
+    //    2 : exponential
+    //    3 : stitching
+    //    4 : PostScript
+    virtual int getType() const = 0;
 
     // Return size of input and output tuples.
     int getInputSize() const { return m; }
@@ -90,7 +86,7 @@ public:
     virtual bool isOk() const = 0;
 
 protected:
-    static std::unique_ptr<Function> parse(Object *funcObj, RefRecursionChecker &usedParents);
+    static Function *parse(Object *funcObj, std::set<int> *usedParents);
 
     explicit Function(const Function *func);
 
@@ -111,8 +107,8 @@ class IdentityFunction : public Function
 public:
     IdentityFunction();
     ~IdentityFunction() override;
-    std::unique_ptr<Function> copy() const override { return std::make_unique<IdentityFunction>(); }
-    Type getType() const override { return Type::Identity; }
+    Function *copy() const override { return new IdentityFunction(); }
+    int getType() const override { return -1; }
     void transform(const double *in, double *out) const override;
     bool isOk() const override { return true; }
 
@@ -125,15 +121,11 @@ private:
 
 class SampledFunction : public Function
 {
-    class PrivateTag
-    {
-    };
-
 public:
     SampledFunction(Object *funcObj, Dict *dict);
     ~SampledFunction() override;
-    std::unique_ptr<Function> copy() const override { return std::make_unique<SampledFunction>(this); }
-    Type getType() const override { return Type::Sampled; }
+    Function *copy() const override { return new SampledFunction(this); }
+    int getType() const override { return 0; }
     void transform(const double *in, double *out) const override;
     bool isOk() const override { return ok; }
     bool hasDifferentResultSet(const Function *func) const override;
@@ -146,9 +138,9 @@ public:
     const double *getSamples() const { return samples; }
     int getSampleNumber() const { return nSamples; }
 
-    explicit SampledFunction(const SampledFunction *func, PrivateTag = {});
-
 private:
+    explicit SampledFunction(const SampledFunction *func);
+
     int // number of samples for each domain element
             sampleSize[funcMaxInputs];
     double // min and max values for domain encoder
@@ -172,15 +164,11 @@ private:
 
 class ExponentialFunction : public Function
 {
-    class PrivateTag
-    {
-    };
-
 public:
     ExponentialFunction(Object *funcObj, Dict *dict);
     ~ExponentialFunction() override;
-    std::unique_ptr<Function> copy() const override { return std::make_unique<ExponentialFunction>(this); }
-    Type getType() const override { return Type::Exponential; }
+    Function *copy() const override { return new ExponentialFunction(this); }
+    int getType() const override { return 2; }
     void transform(const double *in, double *out) const override;
     bool isOk() const override { return ok; }
 
@@ -188,9 +176,9 @@ public:
     const double *getC1() const { return c1; }
     double getE() const { return e; }
 
-    explicit ExponentialFunction(const ExponentialFunction *func, PrivateTag = {});
-
 private:
+    explicit ExponentialFunction(const ExponentialFunction *func);
+
     double c0[funcMaxOutputs];
     double c1[funcMaxOutputs];
     double e;
@@ -204,28 +192,25 @@ private:
 
 class StitchingFunction : public Function
 {
-    class PrivateTag
-    {
-    };
-
 public:
-    StitchingFunction(Object *funcObj, Dict *dict, RefRecursionChecker &usedParents);
+    StitchingFunction(Object *funcObj, Dict *dict, std::set<int> *usedParents);
     ~StitchingFunction() override;
-    std::unique_ptr<Function> copy() const override { return std::make_unique<StitchingFunction>(this); }
-    Type getType() const override { return Type::Stitching; }
+    Function *copy() const override { return new StitchingFunction(this); }
+    int getType() const override { return 3; }
     void transform(const double *in, double *out) const override;
     bool isOk() const override { return ok; }
 
-    int getNumFuncs() const { return funcs.size(); }
-    const Function *getFunc(int i) const { return funcs[i].get(); }
+    int getNumFuncs() const { return k; }
+    const Function *getFunc(int i) const { return funcs[i]; }
     const double *getBounds() const { return bounds; }
     const double *getEncode() const { return encode; }
     const double *getScale() const { return scale; }
 
-    explicit StitchingFunction(const StitchingFunction *func, PrivateTag = {});
-
 private:
-    std::vector<std::unique_ptr<Function>> funcs;
+    explicit StitchingFunction(const StitchingFunction *func);
+
+    int k;
+    Function **funcs;
     double *bounds;
     double *encode;
     double *scale;
@@ -238,29 +223,24 @@ private:
 
 class PostScriptFunction : public Function
 {
-    class PrivateTag
-    {
-    };
-
 public:
     PostScriptFunction(Object *funcObj, Dict *dict);
     ~PostScriptFunction() override;
-    std::unique_ptr<Function> copy() const override { return std::make_unique<PostScriptFunction>(this); }
-    Type getType() const override { return Type::PostScript; }
+    Function *copy() const override { return new PostScriptFunction(this); }
+    int getType() const override { return 4; }
     void transform(const double *in, double *out) const override;
     bool isOk() const override { return ok; }
 
-    const GooString *getCodeString() const { return codeString.get(); }
-
-    explicit PostScriptFunction(const PostScriptFunction *func, PrivateTag = {});
+    const GooString *getCodeString() const { return codeString; }
 
 private:
-    bool parseCode(Stream *str, int *codePtr, int &recursionCounter);
+    explicit PostScriptFunction(const PostScriptFunction *func);
+    bool parseCode(Stream *str, int *codePtr);
     std::unique_ptr<GooString> getToken(Stream *str);
     void resizeCode(int newSize);
     void exec(PSStack *stack, int codePtr) const;
 
-    std::unique_ptr<GooString> codeString;
+    GooString *codeString;
     PSObject *code;
     int codeSize;
     mutable double cacheIn[funcMaxInputs];

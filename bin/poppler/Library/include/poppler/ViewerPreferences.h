@@ -6,14 +6,12 @@
 //
 // Copyright 2011 Pino Toscano <pino@kde.org>
 // Copyright 2019 Marek Kasik <mkasik@redhat.com>
-// Copyright 2021, 2022, 2024, 2025 Albert Astals Cid <aacid@kde.org>
+// Copyright 2021, 2022 Albert Astals Cid <aacid@kde.org>
 //
 //========================================================================
 
 #ifndef VIEWERPREFERENCES_H
 #define VIEWERPREFERENCES_H
-
-#include "poppler_private_export.h"
 
 #include <vector>
 
@@ -23,7 +21,7 @@ class Dict;
 // ViewerPreferences
 //------------------------------------------------------------------------
 
-class POPPLER_PRIVATE_EXPORT ViewerPreferences
+class ViewerPreferences
 {
 public:
     enum NonFullScreenPageMode
@@ -51,7 +49,7 @@ public:
         duplexDuplexFlipLongEdge
     };
 
-    explicit ViewerPreferences(const Dict &prefDict);
+    explicit ViewerPreferences(Dict *prefDict);
     ~ViewerPreferences();
 
     bool getHideToolbar() const { return hideToolbar; }

@@ -17,19 +17,16 @@
 // Copyright (C) 2006 Ed Catmur <ed@catmur.co.uk>
 // Copyright (C) 2007, 2008, 2011, 2013 Carlos Garcia Campos <carlosgc@gnome.org>
 // Copyright (C) 2007, 2017 Adrian Johnson <ajohnson@redneon.com>
-// Copyright (C) 2008, 2010, 2015, 2016, 2018, 2019, 2021, 2025 Albert Astals Cid <aacid@kde.org>
+// Copyright (C) 2008, 2010, 2015, 2016, 2018, 2019, 2021 Albert Astals Cid <aacid@kde.org>
 // Copyright (C) 2010 Brian Ewins <brian.ewins@gmail.com>
 // Copyright (C) 2012, 2013, 2015, 2016 Jason Crain <jason@aquaticape.us>
 // Copyright (C) 2013 Thomas Freitag <Thomas.Freitag@alfa.de>
 // Copyright (C) 2018 Klarälvdalens Datakonsult AB, a KDAB Group company, <info@kdab.com>. Work sponsored by the LiMux project of the city of Munich
 // Copyright (C) 2018 Sanchit Anand <sanxchit@gmail.com>
-// Copyright (C) 2018, 2020, 2021, 2025 Nelson Benítez León <nbenitezl@gmail.com>
+// Copyright (C) 2018, 2020, 2021 Nelson Benítez León <nbenitezl@gmail.com>
 // Copyright (C) 2019, 2022 Oliver Sander <oliver.sander@tu-dresden.de>
 // Copyright (C) 2019 Dan Shea <dan.shea@logical-innovations.com>
 // Copyright (C) 2020 Suzuki Toshiya <mpsuzuki@hiroshima-u.ac.jp>
-// Copyright (C) 2024, 2025 Stefan Brüns <stefan.bruens@rwth-aachen.de>
-// Copyright (C) 2024, 2025 g10 Code GmbH, Author: Sune Stolborg Vuorela <sune@vuorela.dk>
-// Copyright (C) 2025 Hagen Möbius <hagen.moebius@googlemail.com>
 //
 // To see a description of the changes please see the Changelog file that
 // came with your tarball or type make ChangeLog if you are building from git
@@ -169,21 +166,21 @@ public:
     // <word>.
     double primaryDelta(const TextWord *word) const;
 
-    static bool cmpYX(const TextWord *const word1, const TextWord *const word2);
+    static int cmpYX(const void *p1, const void *p2);
 
     void visitSelection(TextSelectionVisitor *visitor, const PDFRectangle *selection, SelectionStyle style);
 
     // Get the TextFontInfo object associated with a character.
-    const TextFontInfo *getFontInfo(int idx) const { return chars[idx].font; }
+    const TextFontInfo *getFontInfo(int idx) const { return font[idx]; }
 
     // Get the next TextWord on the linked list.
     const TextWord *getNext() const { return next; }
 
 #ifdef TEXTOUT_WORD_LIST
-    int getLength() const { return chars.size(); }
-    const Unicode *getChar(int idx) const { return &chars[idx].text; }
+    int getLength() const { return len; }
+    const Unicode *getChar(int idx) const { return &text[idx]; }
     GooString *getText() const;
-    const GooString *getFontName(int idx) const { return chars[idx].font->fontName; }
+    const GooString *getFontName(int idx) const { return font[idx]->fontName; }
     void getColor(double *r, double *g, double *b) const
     {
         *r = colorR;
@@ -200,19 +197,19 @@ public:
     void getCharBBox(int charIdx, double *xMinA, double *yMinA, double *xMaxA, double *yMaxA) const;
     double getFontSize() const { return fontSize; }
     int getRotation() const { return rot; }
-    int getCharPos() const { return chars.empty() ? 0 : chars.front().charPos; }
-    int getCharLen() const { return chars.empty() ? 0 : chars.back().charPos - chars.front().charPos; }
+    int getCharPos() const { return charPos[0]; }
+    int getCharLen() const { return charPos[len] - charPos[0]; }
     bool getSpaceAfter() const { return spaceAfter; }
 #endif
     bool isUnderlined() const { return underlined; }
     const AnnotLink *getLink() const { return link; }
-    double getEdge(int i) const { return chars[i].edge; }
+    double getEdge(int i) const { return edge[i]; }
     double getBaseline() const { return base; }
     bool hasSpaceAfter() const { return spaceAfter; }
     const TextWord *nextWord() const { return next; };
-    auto len() const { return chars.size(); }
 
 private:
+    void ensureCapacity(int capacity);
     void setInitialBounds(TextFontInfo *fontA, double x, double y);
 
     int rot; // rotation, multiple of 90 degrees
@@ -221,22 +218,18 @@ private:
     double xMin, xMax; // bounding box x coordinates
     double yMin, yMax; // bounding box y coordinates
     double base; // baseline x or y coordinate
-
+    Unicode *text; // the text
+    CharCode *charcode; // glyph indices
+    double *edge; // "near" edge x or y coord of each char
+                  //   (plus one extra entry for the last char)
+    int *charPos; // character position (within content stream)
+                  //   of each char (plus one extra entry for
+                  //   the last char)
+    int len; // length of text/edge/charPos/font arrays
+    int size; // size of text/edge/charPos/font arrays
+    TextFontInfo **font; // font information for each char
+    Matrix *textMat; // transformation matrix for each char
     double fontSize; // font size
-
-    struct CharInfo
-    {
-        Unicode text;
-        CharCode charcode;
-        int charPos;
-        double edge;
-        TextFontInfo *font;
-        Matrix textMat;
-    };
-    std::vector<CharInfo> chars;
-    int charPosEnd = 0;
-    double edgeEnd = 0;
-
     bool spaceAfter; // set if there is a space between this
                      //   word and the next word on the line
     bool underlined;
@@ -274,23 +267,20 @@ public:
     TextPool(const TextPool &) = delete;
     TextPool &operator=(const TextPool &) = delete;
 
-    TextWord *getPool(int baseIdx) { return pool[baseIdx - minBaseIdx].head; }
-    void setPool(int baseIdx, TextWord *p) { pool[baseIdx - minBaseIdx].head = p; }
+    TextWord *getPool(int baseIdx) { return pool[baseIdx - minBaseIdx]; }
+    void setPool(int baseIdx, TextWord *p) { pool[baseIdx - minBaseIdx] = p; }
 
     int getBaseIdx(double base) const;
 
     void addWord(TextWord *word);
-    void sort();
 
 private:
     int minBaseIdx; // min baseline bucket index
     int maxBaseIdx; // max baseline bucket index
-    struct WordList
-    {
-        TextWord *head = nullptr;
-        TextWord *tail = nullptr;
-    };
-    std::vector<WordList> pool;
+    TextWord **pool; // array of linked lists, one for each
+                     //   baseline value (multiple of 4 pts)
+    TextWord *cursor; // pointer to last-accessed word
+    int cursorBaseIdx; // baseline bucket index of last-accessed word
 
     friend class TextBlock;
     friend class TextPage;
@@ -328,7 +318,7 @@ public:
 
     int cmpYX(const TextLine *line) const;
 
-    static bool cmpXY(const TextLine *const line1, const TextLine *const line2);
+    static int cmpXY(const void *p1, const void *p2);
 
     void coalesce(const UnicodeMap *uMap);
 
@@ -398,7 +388,9 @@ public:
     // Update this block's priMin and priMax values, looking at <blk>.
     void updatePriMinMax(const TextBlock *blk);
 
-    static bool cmpXYPrimaryRot(const TextBlock *const blk1, const TextBlock *const blk2);
+    static int cmpXYPrimaryRot(const void *p1, const void *p2);
+
+    static int cmpYXPrimaryRot(const void *p1, const void *p2);
 
     int primaryCmp(const TextBlock *blk) const;
 
@@ -526,7 +518,11 @@ public:
     TextWordList(const TextWordList &) = delete;
     TextWordList &operator=(const TextWordList &) = delete;
 
-    const std::vector<TextWord *> &getWords() const { return words; }
+    // Return the number of words on the list.
+    int getLength() const;
+
+    // Return the <idx>th word from the list.
+    TextWord *get(int idx);
 
 private:
     std::vector<TextWord *> words;
@@ -633,17 +629,17 @@ public:
                   double *xMax, double *yMax, PDFRectangle *continueMatch, bool *ignoredHyphen);
 
     // Get the text which is inside the specified rectangle.
-    GooString getText(double xMin, double yMin, double xMax, double yMax, EndOfLineKind textEOL) const;
+    GooString *getText(double xMin, double yMin, double xMax, double yMax, EndOfLineKind textEOL) const;
 
     void visitSelection(TextSelectionVisitor *visitor, const PDFRectangle *selection, SelectionStyle style);
 
-    void drawSelection(OutputDev *out, double scale, int rotation, const PDFRectangle *selection, SelectionStyle style, const GfxColor *glyph_color, const GfxColor *box_color, double box_opacity, bool draw_glyphs);
+    void drawSelection(OutputDev *out, double scale, int rotation, const PDFRectangle *selection, SelectionStyle style, const GfxColor *glyph_color, const GfxColor *box_color);
 
     std::vector<PDFRectangle *> *getSelectionRegion(const PDFRectangle *selection, SelectionStyle style, double scale);
 
-    GooString getSelectionText(const PDFRectangle *selection, SelectionStyle style);
+    GooString *getSelectionText(const PDFRectangle *selection, SelectionStyle style);
 
-    [[nodiscard]] std::vector<std::vector<std::unique_ptr<TextWordSelection>>> getSelectionWords(const PDFRectangle *selection, SelectionStyle style);
+    std::vector<TextWordSelection *> **getSelectionWords(const PDFRectangle *selection, SelectionStyle style, int *nLines);
 
     // Find a string by character position and length.  If found, sets
     // the text bounding rectangle and returns true; otherwise returns
@@ -746,7 +742,7 @@ public:
 private:
     TextPage *text;
 
-    std::unique_ptr<GooString> actualText; // replacement text for the span
+    GooString *actualText; // replacement text for the span
     double actualTextX0;
     double actualTextY0;
     double actualTextX1;
@@ -846,18 +842,18 @@ public:
     bool findText(const Unicode *s, int len, bool startAtTop, bool stopAtBottom, bool startAtLast, bool stopAtLast, bool caseSensitive, bool backward, bool wholeWord, double *xMin, double *yMin, double *xMax, double *yMax) const;
 
     // Get the text which is inside the specified rectangle.
-    GooString getText(double xMin, double yMin, double xMax, double yMax) const;
+    GooString *getText(double xMin, double yMin, double xMax, double yMax) const;
 
     // Find a string by character position and length.  If found, sets
     // the text bounding rectangle and returns true; otherwise returns
     // false.
     bool findCharRange(int pos, int length, double *xMin, double *yMin, double *xMax, double *yMax) const;
 
-    void drawSelection(OutputDev *out, double scale, int rotation, const PDFRectangle *selection, SelectionStyle style, const GfxColor *glyph_color, const GfxColor *box_color, double box_opacity, bool draw_glyphs);
+    void drawSelection(OutputDev *out, double scale, int rotation, const PDFRectangle *selection, SelectionStyle style, const GfxColor *glyph_color, const GfxColor *box_color);
 
     std::vector<PDFRectangle *> *getSelectionRegion(const PDFRectangle *selection, SelectionStyle style, double scale);
 
-    GooString getSelectionText(const PDFRectangle *selection, SelectionStyle style);
+    GooString *getSelectionText(const PDFRectangle *selection, SelectionStyle style);
 
     // If true, will combine characters when a base and combining
     // character are drawn on eachother.
@@ -882,6 +878,14 @@ public:
     // last rasterized page.
     const TextFlow *getFlows() const;
 
+    static constexpr EndOfLineKind defaultEndOfLine()
+    {
+#if defined(_WIN32)
+        return eolDOS;
+#else
+        return eolUnix;
+#endif
+    }
     void setTextEOL(EndOfLineKind textEOLA) { textEOL = textEOLA; }
     void setTextPageBreaks(bool textPageBreaksA) { textPageBreaks = textPageBreaksA; }
     double getMinColSpacing1() const { return minColSpacing1; }

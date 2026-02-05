@@ -16,7 +16,6 @@
 // Copyright (C) 2007 Adrian Johnson <ajohnson@redneon.com>
 // Copyright (C) 2019 Volker Krause <vkrause@kde.org>
 // Copyright (C) 2020 Oliver Sander <oliver.sander@tu-dresden.de>
-// Copyright (C) 2025 g10 Code GmbH, Author: Sune Stolborg Vuorela <sune@vuorela.dk>
 //
 // To see a description of the changes please see the Changelog file that
 // came with your tarball or type make ChangeLog if you are building from git
@@ -39,6 +38,6 @@ extern __declspec(dllexport) const Unicode pdfDocEncoding[256];
 extern __declspec(dllimport) const Unicode pdfDocEncoding[256];
 #endif
 
-std::string POPPLER_PRIVATE_EXPORT pdfDocEncodingToUTF16(const std::string &orig);
+char POPPLER_PRIVATE_EXPORT *pdfDocEncodingToUTF16(const std::string &orig, int *length);
 
 #endif

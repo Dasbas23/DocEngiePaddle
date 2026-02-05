@@ -5,7 +5,7 @@
 //---------------------------------------------------------------------------------
 // Hugo Mercier <hmercier31[at]gmail.com> (c) 2008
 // Carlos Garcia Campos <carlosgc@gnome.org> (c) 2010
-// Albert Astals Cid <aacid@kde.org> (C) 2017, 2018, 2021, 2024, 2025
+// Albert Astals Cid <aacid@kde.org> (C) 2017, 2018, 2021
 //
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -31,10 +31,10 @@ struct MediaWindowParameters
 {
 
     MediaWindowParameters();
-    ~MediaWindowParameters() = default;
+    ~MediaWindowParameters();
 
     // parse from a floating window parameters dictionary
-    void parseFWParams(const Dict &params);
+    void parseFWParams(Object *obj);
 
     enum MediaWindowType
     {
@@ -72,12 +72,12 @@ struct MediaParameters
 {
 
     MediaParameters();
-    ~MediaParameters() = default;
+    ~MediaParameters();
 
     // parse from a "Media Play Parameters" dictionary
-    void parseMediaPlayParameters(const Dict &playDict);
+    void parseMediaPlayParameters(Object *playObj);
     // parse from a "Media Screen Parameters" dictionary
-    void parseMediaScreenParameters(const Dict &screenDict);
+    void parseMediaScreenParameters(Object *screenObj);
 
     enum MediaFittingPolicy
     {
@@ -121,7 +121,7 @@ struct MediaParameters
 class POPPLER_PRIVATE_EXPORT MediaRendition
 {
 public:
-    explicit MediaRendition(const Dict &dict);
+    explicit MediaRendition(Object *obj);
     MediaRendition(const MediaRendition &other);
     ~MediaRendition();
     MediaRendition &operator=(const MediaRendition &) = delete;
@@ -131,8 +131,8 @@ public:
     const MediaParameters *getMHParameters() const { return &MH; }
     const MediaParameters *getBEParameters() const { return &BE; }
 
-    const GooString *getContentType() const { return contentType.get(); }
-    const GooString *getFileName() const { return fileName.get(); }
+    const GooString *getContentType() const { return contentType; }
+    const GooString *getFileName() const { return fileName; }
 
     bool getIsEmbedded() const { return isEmbedded; }
     Stream *getEmbbededStream() const { return isEmbedded ? embeddedStreamObject.getStream() : nullptr; }
@@ -140,7 +140,7 @@ public:
     // write embedded stream to file
     void outputToFile(FILE *);
 
-    std::unique_ptr<MediaRendition> copy() const;
+    MediaRendition *copy() const;
 
 private:
     bool ok;
@@ -152,13 +152,13 @@ private:
 
     bool isEmbedded;
 
-    std::unique_ptr<GooString> contentType;
+    GooString *contentType;
 
     // if it's embedded
     Object embeddedStreamObject;
 
     // if it's not embedded
-    std::unique_ptr<GooString> fileName;
+    GooString *fileName;
 };
 
 #endif /* _RENDITION_H_ */

@@ -17,7 +17,7 @@
 // Copyright (C) 2006, 2007 Jeff Muizelaar <jeff@infidigm.net>
 // Copyright (C) 2006 Carlos Garcia Campos <carlosgc@gnome.org>
 // Copyright (C) 2009 Koji Otani <sho@bbr.jp>
-// Copyright (C) 2009-2011, 2013, 2016-2022, 2024, 2025 Albert Astals Cid <aacid@kde.org>
+// Copyright (C) 2009-2011, 2013, 2016-2022 Albert Astals Cid <aacid@kde.org>
 // Copyright (C) 2010 Christian Feuersänger <cfeuersaenger@googlemail.com>
 // Copyright (C) 2011 Andrea Canciani <ranma42@gmail.com>
 // Copyright (C) 2011-2014, 2016, 2020 Thomas Freitag <Thomas.Freitag@alfa.de>
@@ -26,10 +26,6 @@
 // Copyright (C) 2017, 2019, 2022 Oliver Sander <oliver.sander@tu-dresden.de>
 // Copyright (C) 2018 Adam Reichold <adam.reichold@t-online.de>
 // Copyright (C) 2020, 2021 Philipp Knechtges <philipp-dev@knechtges.com>
-// Copyright (C) 2024 Athul Raj Kollareth <krathul3152@gmail.com>
-// Copyright (C) 2024 Nelson Benítez León <nbenitezl@gmail.com>
-// Copyright (C) 2025 g10 Code GmbH, Author: Sune Stolborg Vuorela <sune@vuorela.dk>
-// Copyright (C) 2025 Trystan Mata <trystan.mata@tytanium.xyz>
 //
 // To see a description of the changes please see the Changelog file that
 // came with your tarball or type make ChangeLog if you are building from git
@@ -45,7 +41,6 @@
 #include "Object.h"
 #include "Function.h"
 
-#include <array>
 #include <cassert>
 #include <map>
 #include <memory>
@@ -216,8 +211,7 @@ enum GfxColorSpaceMode
     csIndexed,
     csSeparation,
     csDeviceN,
-    csPattern,
-    csDeviceRGBA // used for transparent JPX images, they contain RGBA data · Issue #1486
+    csPattern
 };
 
 // This shall hold a cmsHPROFILE handle.
@@ -244,7 +238,7 @@ public:
     int getTransformPixelType() const { return transformPixelType; }
 
 private:
-    GfxColorTransform() = default;
+    GfxColorTransform() { }
     void *transform;
     int cmsIntent;
     unsigned int inputPixelType;
@@ -260,11 +254,11 @@ public:
     GfxColorSpace(const GfxColorSpace &) = delete;
     GfxColorSpace &operator=(const GfxColorSpace &other) = delete;
 
-    virtual std::unique_ptr<GfxColorSpace> copy() const = 0;
+    virtual GfxColorSpace *copy() const = 0;
     virtual GfxColorSpaceMode getMode() const = 0;
 
     // Construct a color space.  Returns nullptr if unsuccessful.
-    static std::unique_ptr<GfxColorSpace> parse(GfxResources *res, Object *csObj, OutputDev *out, GfxState *state, int recursion = 0);
+    static GfxColorSpace *parse(GfxResources *res, Object *csObj, OutputDev *out, GfxState *state, int recursion = 0);
 
     // Convert to gray, RGB, or CMYK.
     virtual void getGray(const GfxColor *color, GfxGray *gray) const = 0;
@@ -279,8 +273,8 @@ public:
     virtual void getDeviceNLine(unsigned char * /*in*/, unsigned char * /*out*/, int /*length*/) { error(errInternal, -1, "GfxColorSpace::getDeviceNLine this should not happen"); }
 
     // create mapping for spot colorants
-    virtual void createMapping(std::vector<std::unique_ptr<GfxSeparationColorSpace>> *separationList, size_t maxSepComps);
-    const std::vector<int> &getMapping() const { return mapping; }
+    virtual void createMapping(std::vector<GfxSeparationColorSpace *> *separationList, int maxSepComps);
+    int *getMapping() const { return mapping; }
 
     // Does this ColorSpace support getRGBLine?
     virtual bool useGetRGBLine() const { return false; }
@@ -316,7 +310,7 @@ public:
 
 protected:
     unsigned int overprintMask;
-    std::vector<int> mapping;
+    int *mapping;
 };
 
 //------------------------------------------------------------------------
@@ -328,7 +322,7 @@ class POPPLER_PRIVATE_EXPORT GfxDeviceGrayColorSpace : public GfxColorSpace
 public:
     GfxDeviceGrayColorSpace();
     ~GfxDeviceGrayColorSpace() override;
-    std::unique_ptr<GfxColorSpace> copy() const override;
+    GfxColorSpace *copy() const override;
     GfxColorSpaceMode getMode() const override { return csDeviceGray; }
 
     void getGray(const GfxColor *color, GfxGray *gray) const override;
@@ -362,11 +356,11 @@ class GfxCalGrayColorSpace : public GfxColorSpace
 public:
     GfxCalGrayColorSpace();
     ~GfxCalGrayColorSpace() override;
-    std::unique_ptr<GfxColorSpace> copy() const override;
+    GfxColorSpace *copy() const override;
     GfxColorSpaceMode getMode() const override { return csCalGray; }
 
     // Construct a CalGray color space.  Returns nullptr if unsuccessful.
-    static std::unique_ptr<GfxColorSpace> parse(const Array &arr, GfxState *state);
+    static GfxColorSpace *parse(Array *arr, GfxState *state);
 
     void getGray(const GfxColor *color, GfxGray *gray) const override;
     void getRGB(const GfxColor *color, GfxRGB *rgb) const override;
@@ -404,7 +398,7 @@ class POPPLER_PRIVATE_EXPORT GfxDeviceRGBColorSpace : public GfxColorSpace
 public:
     GfxDeviceRGBColorSpace();
     ~GfxDeviceRGBColorSpace() override;
-    std::unique_ptr<GfxColorSpace> copy() const override;
+    GfxColorSpace *copy() const override;
     GfxColorSpaceMode getMode() const override { return csDeviceRGB; }
 
     void getGray(const GfxColor *color, GfxGray *gray) const override;
@@ -430,26 +424,6 @@ private:
 };
 
 //------------------------------------------------------------------------
-// GfxDeviceRGBAColorSpace
-//------------------------------------------------------------------------
-
-class POPPLER_PRIVATE_EXPORT GfxDeviceRGBAColorSpace : public GfxDeviceRGBColorSpace
-{
-public:
-    GfxDeviceRGBAColorSpace();
-    ~GfxDeviceRGBAColorSpace() override;
-    std::unique_ptr<GfxColorSpace> copy() const override;
-    GfxColorSpaceMode getMode() const override { return csDeviceRGBA; }
-
-    int getNComps() const override { return 4; }
-
-    // GfxDeviceRGBAColorSpace-specific access
-    void getARGBPremultipliedLine(unsigned char *in, unsigned int *out, int length);
-
-private:
-};
-
-//------------------------------------------------------------------------
 // GfxCalRGBColorSpace
 //------------------------------------------------------------------------
 
@@ -458,11 +432,11 @@ class GfxCalRGBColorSpace : public GfxColorSpace
 public:
     GfxCalRGBColorSpace();
     ~GfxCalRGBColorSpace() override;
-    std::unique_ptr<GfxColorSpace> copy() const override;
+    GfxColorSpace *copy() const override;
     GfxColorSpaceMode getMode() const override { return csCalRGB; }
 
     // Construct a CalRGB color space.  Returns nullptr if unsuccessful.
-    static std::unique_ptr<GfxColorSpace> parse(const Array &arr, GfxState *state);
+    static GfxColorSpace *parse(Array *arr, GfxState *state);
 
     void getGray(const GfxColor *color, GfxGray *gray) const override;
     void getRGB(const GfxColor *color, GfxRGB *rgb) const override;
@@ -482,13 +456,13 @@ public:
     double getGammaR() const { return gammaR; }
     double getGammaG() const { return gammaG; }
     double getGammaB() const { return gammaB; }
-    const std::array<double, 9> &getMatrix() const { return mat; }
+    const double *getMatrix() const { return mat; }
 
 private:
     double whiteX, whiteY, whiteZ; // white point
     double blackX, blackY, blackZ; // black point
     double gammaR, gammaG, gammaB; // gamma values
-    std::array<double, 9> mat; // ABC -> XYZ transform matrix
+    double mat[9]; // ABC -> XYZ transform matrix
     void getXYZ(const GfxColor *color, double *pX, double *pY, double *pZ) const;
 #ifdef USE_CMS
     std::shared_ptr<GfxColorTransform> transform;
@@ -504,7 +478,7 @@ class POPPLER_PRIVATE_EXPORT GfxDeviceCMYKColorSpace : public GfxColorSpace
 public:
     GfxDeviceCMYKColorSpace();
     ~GfxDeviceCMYKColorSpace() override;
-    std::unique_ptr<GfxColorSpace> copy() const override;
+    GfxColorSpace *copy() const override;
     GfxColorSpaceMode getMode() const override { return csDeviceCMYK; }
 
     void getGray(const GfxColor *color, GfxGray *gray) const override;
@@ -535,11 +509,11 @@ class GfxLabColorSpace : public GfxColorSpace
 public:
     GfxLabColorSpace();
     ~GfxLabColorSpace() override;
-    std::unique_ptr<GfxColorSpace> copy() const override;
+    GfxColorSpace *copy() const override;
     GfxColorSpaceMode getMode() const override { return csLab; }
 
     // Construct a Lab color space.  Returns nullptr if unsuccessful.
-    static std::unique_ptr<GfxColorSpace> parse(const Array &arr, GfxState *state);
+    static GfxColorSpace *parse(Array *arr, GfxState *state);
 
     void getGray(const GfxColor *color, GfxGray *gray) const override;
     void getRGB(const GfxColor *color, GfxRGB *rgb) const override;
@@ -580,15 +554,13 @@ private:
 class POPPLER_PRIVATE_EXPORT GfxICCBasedColorSpace : public GfxColorSpace
 {
 public:
-    GfxICCBasedColorSpace(int nCompsA, std::unique_ptr<GfxColorSpace> &&altA, const Ref *iccProfileStreamA);
+    GfxICCBasedColorSpace(int nCompsA, GfxColorSpace *altA, const Ref *iccProfileStreamA);
     ~GfxICCBasedColorSpace() override;
-    std::unique_ptr<GfxColorSpace> copy() const override;
+    GfxColorSpace *copy() const override;
     GfxColorSpaceMode getMode() const override { return csICCBased; }
 
-    std::unique_ptr<GfxICCBasedColorSpace> copyAsOwnType() const;
-
     // Construct an ICCBased color space.  Returns nullptr if unsuccessful.
-    static std::unique_ptr<GfxColorSpace> parse(const Array &arr, OutputDev *out, GfxState *state, int recursion);
+    static GfxColorSpace *parse(Array *arr, OutputDev *out, GfxState *state, int recursion);
 
     void getGray(const GfxColor *color, GfxGray *gray) const override;
     void getRGB(const GfxColor *color, GfxRGB *rgb) const override;
@@ -610,7 +582,7 @@ public:
     void getDefaultRanges(double *decodeLow, double *decodeRange, int maxImgPixel) const override;
 
     // ICCBased-specific access.
-    GfxColorSpace *getAlt() { return alt.get(); }
+    GfxColorSpace *getAlt() { return alt; }
     Ref getRef() { return iccProfileStream; }
 #ifdef USE_CMS
     char *getPostScriptCSA();
@@ -621,7 +593,7 @@ public:
 
 private:
     int nComps; // number of color components (1, 3, or 4)
-    std::unique_ptr<GfxColorSpace> alt; // alternate color space
+    GfxColorSpace *alt; // alternate color space
     double rangeMin[4]; // min values for each component
     double rangeMax[4]; // max values for each component
     Ref iccProfileStream; // the ICC profile
@@ -641,13 +613,13 @@ private:
 class GfxIndexedColorSpace : public GfxColorSpace
 {
 public:
-    GfxIndexedColorSpace(std::unique_ptr<GfxColorSpace> &&baseA, int indexHighA);
+    GfxIndexedColorSpace(GfxColorSpace *baseA, int indexHighA);
     ~GfxIndexedColorSpace() override;
-    std::unique_ptr<GfxColorSpace> copy() const override;
+    GfxColorSpace *copy() const override;
     GfxColorSpaceMode getMode() const override { return csIndexed; }
 
     // Construct an Indexed color space.  Returns nullptr if unsuccessful.
-    static std::unique_ptr<GfxColorSpace> parse(GfxResources *res, const Array &arr, OutputDev *out, GfxState *state, int recursion);
+    static GfxColorSpace *parse(GfxResources *res, Array *arr, OutputDev *out, GfxState *state, int recursion);
 
     void getGray(const GfxColor *color, GfxGray *gray) const override;
     void getRGB(const GfxColor *color, GfxRGB *rgb) const override;
@@ -669,15 +641,15 @@ public:
     void getDefaultRanges(double *decodeLow, double *decodeRange, int maxImgPixel) const override;
 
     // Indexed-specific access.
-    GfxColorSpace *getBase() { return base.get(); }
+    GfxColorSpace *getBase() { return base; }
     int getIndexHigh() const { return indexHigh; }
     unsigned char *getLookup() { return lookup; }
     GfxColor *mapColorToBase(const GfxColor *color, GfxColor *baseColor) const;
     unsigned int getOverprintMask() const { return base->getOverprintMask(); }
-    void createMapping(std::vector<std::unique_ptr<GfxSeparationColorSpace>> *separationList, size_t maxSepComps) override { base->createMapping(separationList, maxSepComps); }
+    void createMapping(std::vector<GfxSeparationColorSpace *> *separationList, int maxSepComps) override { base->createMapping(separationList, maxSepComps); }
 
 private:
-    std::unique_ptr<GfxColorSpace> base; // base color space
+    GfxColorSpace *base; // base color space
     int indexHigh; // max pixel value
     unsigned char *lookup; // lookup table
 };
@@ -688,27 +660,21 @@ private:
 
 class GfxSeparationColorSpace : public GfxColorSpace
 {
-    class PrivateTag
-    {
-    };
-
 public:
-    GfxSeparationColorSpace(std::unique_ptr<GooString> &&nameA, std::unique_ptr<GfxColorSpace> &&altA, std::unique_ptr<Function> funcA);
+    GfxSeparationColorSpace(GooString *nameA, GfxColorSpace *altA, Function *funcA);
     ~GfxSeparationColorSpace() override;
-    std::unique_ptr<GfxColorSpace> copy() const override;
+    GfxColorSpace *copy() const override;
     GfxColorSpaceMode getMode() const override { return csSeparation; }
 
-    std::unique_ptr<GfxSeparationColorSpace> copyAsOwnType() const;
-
     // Construct a Separation color space.  Returns nullptr if unsuccessful.
-    static std::unique_ptr<GfxColorSpace> parse(GfxResources *res, const Array &arr, OutputDev *out, GfxState *state, int recursion);
+    static GfxColorSpace *parse(GfxResources *res, Array *arr, OutputDev *out, GfxState *state, int recursion);
 
     void getGray(const GfxColor *color, GfxGray *gray) const override;
     void getRGB(const GfxColor *color, GfxRGB *rgb) const override;
     void getCMYK(const GfxColor *color, GfxCMYK *cmyk) const override;
     void getDeviceN(const GfxColor *color, GfxColor *deviceN) const override;
 
-    void createMapping(std::vector<std::unique_ptr<GfxSeparationColorSpace>> *separationList, size_t maxSepComps) override;
+    void createMapping(std::vector<GfxSeparationColorSpace *> *separationList, int maxSepComps) override;
 
     int getNComps() const override { return 1; }
     void getDefaultColor(GfxColor *color) const override;
@@ -716,16 +682,16 @@ public:
     bool isNonMarking() const override { return nonMarking; }
 
     // Separation-specific access.
-    const GooString *getName() const { return name.get(); }
-    GfxColorSpace *getAlt() { return alt.get(); }
-    const Function *getFunc() const { return func.get(); }
-
-    GfxSeparationColorSpace(std::unique_ptr<GooString> &&nameA, std::unique_ptr<GfxColorSpace> &&altA, std::unique_ptr<Function> funcA, bool nonMarkingA, unsigned int overprintMaskA, const std::vector<int> &mappingA, PrivateTag = {});
+    const GooString *getName() const { return name; }
+    GfxColorSpace *getAlt() { return alt; }
+    const Function *getFunc() const { return func; }
 
 private:
-    const std::unique_ptr<GooString> name; // colorant name
-    const std::unique_ptr<GfxColorSpace> alt; // alternate color space
-    std::unique_ptr<Function> func; // tint transform (into alternate color space)
+    GfxSeparationColorSpace(GooString *nameA, GfxColorSpace *altA, Function *funcA, bool nonMarkingA, unsigned int overprintMaskA, int *mappingA);
+
+    GooString *name; // colorant name
+    GfxColorSpace *alt; // alternate color space
+    Function *func; // tint transform (into alternate color space)
     bool nonMarking;
 };
 
@@ -735,25 +701,21 @@ private:
 
 class GfxDeviceNColorSpace : public GfxColorSpace
 {
-    class PrivateTag
-    {
-    };
-
 public:
-    GfxDeviceNColorSpace(int nCompsA, std::vector<std::string> &&namesA, std::unique_ptr<GfxColorSpace> &&alt, std::unique_ptr<Function> func, std::vector<std::unique_ptr<GfxSeparationColorSpace>> &&sepsCS);
+    GfxDeviceNColorSpace(int nCompsA, std::vector<std::string> &&namesA, GfxColorSpace *alt, Function *func, std::vector<GfxSeparationColorSpace *> *sepsCS);
     ~GfxDeviceNColorSpace() override;
-    std::unique_ptr<GfxColorSpace> copy() const override;
+    GfxColorSpace *copy() const override;
     GfxColorSpaceMode getMode() const override { return csDeviceN; }
 
     // Construct a DeviceN color space.  Returns nullptr if unsuccessful.
-    static std::unique_ptr<GfxColorSpace> parse(GfxResources *res, const Array &arr, OutputDev *out, GfxState *state, int recursion);
+    static GfxColorSpace *parse(GfxResources *res, Array *arr, OutputDev *out, GfxState *state, int recursion);
 
     void getGray(const GfxColor *color, GfxGray *gray) const override;
     void getRGB(const GfxColor *color, GfxRGB *rgb) const override;
     void getCMYK(const GfxColor *color, GfxCMYK *cmyk) const override;
     void getDeviceN(const GfxColor *color, GfxColor *deviceN) const override;
 
-    void createMapping(std::vector<std::unique_ptr<GfxSeparationColorSpace>> *separationList, size_t maxSepComps) override;
+    void createMapping(std::vector<GfxSeparationColorSpace *> *separationList, int maxSepComps) override;
 
     int getNComps() const override { return nComps; }
     void getDefaultColor(GfxColor *color) const override;
@@ -762,19 +724,18 @@ public:
 
     // DeviceN-specific access.
     const std::string &getColorantName(int i) const { return names[i]; }
-    GfxColorSpace *getAlt() { return alt.get(); }
-    const Function *getTintTransformFunc() const { return func.get(); }
-
-    GfxDeviceNColorSpace(int nCompsA, const std::vector<std::string> &namesA, std::unique_ptr<GfxColorSpace> &&alt, std::unique_ptr<Function> func, std::vector<std::unique_ptr<GfxSeparationColorSpace>> &&sepsCSA,
-                         const std::vector<int> &mappingA, bool nonMarkingA, unsigned int overprintMaskA, PrivateTag = {});
+    GfxColorSpace *getAlt() { return alt; }
+    const Function *getTintTransformFunc() const { return func; }
 
 private:
+    GfxDeviceNColorSpace(int nCompsA, const std::vector<std::string> &namesA, GfxColorSpace *alt, Function *func, std::vector<GfxSeparationColorSpace *> *sepsCSA, int *mappingA, bool nonMarkingA, unsigned int overprintMaskA);
+
     const int nComps; // number of components
     const std::vector<std::string> names; // colorant names
-    std::unique_ptr<GfxColorSpace> alt; // alternate color space
-    std::unique_ptr<Function> func; // tint transform (into alternate color space)
+    GfxColorSpace *alt; // alternate color space
+    Function *func; // tint transform (into alternate color space)
     bool nonMarking;
-    std::vector<std::unique_ptr<GfxSeparationColorSpace>> sepsCS; // list of separation cs for spot colorants;
+    std::vector<GfxSeparationColorSpace *> *sepsCS; // list of separation cs for spot colorants;
 };
 
 //------------------------------------------------------------------------
@@ -784,13 +745,13 @@ private:
 class GfxPatternColorSpace : public GfxColorSpace
 {
 public:
-    explicit GfxPatternColorSpace(std::unique_ptr<GfxColorSpace> &&underA);
+    explicit GfxPatternColorSpace(GfxColorSpace *underA);
     ~GfxPatternColorSpace() override;
-    std::unique_ptr<GfxColorSpace> copy() const override;
+    GfxColorSpace *copy() const override;
     GfxColorSpaceMode getMode() const override { return csPattern; }
 
     // Construct a Pattern color space.  Returns nullptr if unsuccessful.
-    static std::unique_ptr<GfxColorSpace> parse(GfxResources *res, const Array &arr, OutputDev *out, GfxState *state, int recursion);
+    static GfxColorSpace *parse(GfxResources *res, Array *arr, OutputDev *out, GfxState *state, int recursion);
 
     void getGray(const GfxColor *color, GfxGray *gray) const override;
     void getRGB(const GfxColor *color, GfxRGB *rgb) const override;
@@ -801,10 +762,11 @@ public:
     void getDefaultColor(GfxColor *color) const override;
 
     // Pattern-specific access.
-    GfxColorSpace *getUnder() { return under.get(); }
+    GfxColorSpace *getUnder() { return under; }
 
 private:
-    std::unique_ptr<GfxColorSpace> under; // underlying color space (for uncolored patterns)
+    GfxColorSpace *under; // underlying color space (for uncolored
+                          //   patterns)
 };
 
 //------------------------------------------------------------------------
@@ -820,9 +782,9 @@ public:
     GfxPattern(const GfxPattern &) = delete;
     GfxPattern &operator=(const GfxPattern &other) = delete;
 
-    static std::unique_ptr<GfxPattern> parse(GfxResources *res, Object *obj, OutputDev *out, GfxState *state, int patternRefNum);
+    static GfxPattern *parse(GfxResources *res, Object *obj, OutputDev *out, GfxState *state, int patternRefNum);
 
-    virtual std::unique_ptr<GfxPattern> copy() const = 0;
+    virtual GfxPattern *copy() const = 0;
 
     int getType() const { return type; }
 
@@ -840,29 +802,29 @@ private:
 class GfxTilingPattern : public GfxPattern
 {
 public:
-    static std::unique_ptr<GfxTilingPattern> parse(Object *patObj, int patternRefNum);
+    static GfxTilingPattern *parse(Object *patObj, int patternRefNum);
     ~GfxTilingPattern() override;
 
-    std::unique_ptr<GfxPattern> copy() const override;
+    GfxPattern *copy() const override;
 
     int getPaintType() const { return paintType; }
     int getTilingType() const { return tilingType; }
-    const std::array<double, 4> &getBBox() const { return bbox; }
+    const double *getBBox() const { return bbox; }
     double getXStep() const { return xStep; }
     double getYStep() const { return yStep; }
     Dict *getResDict() { return resDict.isDict() ? resDict.getDict() : (Dict *)nullptr; }
-    const std::array<double, 6> &getMatrix() const { return matrix; }
+    const double *getMatrix() const { return matrix; }
     Object *getContentStream() { return &contentStream; }
 
 private:
-    GfxTilingPattern(int paintTypeA, int tilingTypeA, const std::array<double, 4> &bboxA, double xStepA, double yStepA, const Object *resDictA, const std::array<double, 6> &matrixA, const Object *contentStreamA, int patternRefNumA);
+    GfxTilingPattern(int paintTypeA, int tilingTypeA, const double *bboxA, double xStepA, double yStepA, const Object *resDictA, const double *matrixA, const Object *contentStreamA, int patternRefNumA);
 
     int paintType;
     int tilingType;
-    const std::array<double, 4> bbox;
+    double bbox[4];
     double xStep, yStep;
     Object resDict;
-    const std::array<double, 6> matrix;
+    double matrix[6];
     Object contentStream;
 };
 
@@ -873,19 +835,19 @@ private:
 class GfxShadingPattern : public GfxPattern
 {
 public:
-    static std::unique_ptr<GfxShadingPattern> parse(GfxResources *res, Object *patObj, OutputDev *out, GfxState *state, int patternRefNum);
+    static GfxShadingPattern *parse(GfxResources *res, Object *patObj, OutputDev *out, GfxState *state, int patternRefNum);
     ~GfxShadingPattern() override;
 
-    std::unique_ptr<GfxPattern> copy() const override;
+    GfxPattern *copy() const override;
 
-    GfxShading *getShading() { return shading.get(); }
-    const std::array<double, 6> &getMatrix() const { return matrix; }
+    GfxShading *getShading() { return shading; }
+    const double *getMatrix() const { return matrix; }
 
 private:
-    GfxShadingPattern(std::unique_ptr<GfxShading> &&shadingA, const std::array<double, 6> &matrixA, int patternRefNumA);
+    GfxShadingPattern(GfxShading *shadingA, const double *matrixA, int patternRefNumA);
 
-    std::unique_ptr<GfxShading> shading;
-    const std::array<double, 6> matrix;
+    GfxShading *shading;
+    double matrix[6];
 };
 
 //------------------------------------------------------------------------
@@ -895,17 +857,6 @@ private:
 class POPPLER_PRIVATE_EXPORT GfxShading
 {
 public:
-    enum ShadingType
-    {
-        FunctionBasedShading = 1,
-        AxialShading,
-        RadialShading,
-        FreeFormGouraudShadedTriangleMesh,
-        LatticeFormGouraudShadedTriangleMesh,
-        CoonsPatchMesh,
-        TensorProductPatchMesh
-    };
-
     explicit GfxShading(int typeA);
     explicit GfxShading(const GfxShading *shading);
     virtual ~GfxShading();
@@ -913,12 +864,12 @@ public:
     GfxShading(const GfxShading &) = delete;
     GfxShading &operator=(const GfxShading &other) = delete;
 
-    static std::unique_ptr<GfxShading> parse(GfxResources *res, Object *obj, OutputDev *out, GfxState *state);
+    static GfxShading *parse(GfxResources *res, Object *obj, OutputDev *out, GfxState *state);
 
-    virtual std::unique_ptr<GfxShading> copy() const = 0;
+    virtual GfxShading *copy() const = 0;
 
-    ShadingType getType() const { return type; }
-    GfxColorSpace *getColorSpace() { return colorSpace.get(); }
+    int getType() const { return type; }
+    GfxColorSpace *getColorSpace() { return colorSpace; }
     const GfxColor *getBackground() const { return &background; }
     bool getHasBackground() const { return hasBackground; }
     void getBBox(double *xMinA, double *yMinA, double *xMaxA, double *yMaxA) const
@@ -933,10 +884,17 @@ public:
 protected:
     virtual bool init(GfxResources *res, Dict *dict, OutputDev *out, GfxState *state);
 
-    ShadingType type;
+    // 1: Function-based shading
+    // 2: Axial shading
+    // 3: Radial shading
+    // 4: Free-form Gouraud-shaded triangle mesh
+    // 5: Lattice-form Gouraud-shaded triangle mesh
+    // 6: Coons patch mesh
+    // 7: Tensor-product patch mesh
+    int type;
     bool hasBackground;
     bool hasBBox;
-    std::unique_ptr<GfxColorSpace> colorSpace;
+    GfxColorSpace *colorSpace;
     GfxColor background;
     double bbox_xMin, bbox_yMin, bbox_xMax, bbox_yMax;
 };
@@ -989,13 +947,13 @@ private:
 class POPPLER_PRIVATE_EXPORT GfxFunctionShading : public GfxShading
 {
 public:
-    GfxFunctionShading(double x0A, double y0A, double x1A, double y1A, const std::array<double, 6> &matrixA, std::vector<std::unique_ptr<Function>> &&funcsA);
+    GfxFunctionShading(double x0A, double y0A, double x1A, double y1A, const double *matrixA, std::vector<std::unique_ptr<Function>> &&funcsA);
     explicit GfxFunctionShading(const GfxFunctionShading *shading);
     ~GfxFunctionShading() override;
 
-    static std::unique_ptr<GfxFunctionShading> parse(GfxResources *res, Dict *dict, OutputDev *out, GfxState *state);
+    static GfxFunctionShading *parse(GfxResources *res, Dict *dict, OutputDev *out, GfxState *state);
 
-    std::unique_ptr<GfxShading> copy() const override;
+    GfxShading *copy() const override;
 
     void getDomain(double *x0A, double *y0A, double *x1A, double *y1A) const
     {
@@ -1004,7 +962,7 @@ public:
         *x1A = x1;
         *y1A = y1;
     }
-    const std::array<double, 6> &getMatrix() const { return matrix; }
+    const double *getMatrix() const { return matrix; }
     int getNFuncs() const { return funcs.size(); }
     const Function *getFunc(int i) const { return funcs[i].get(); }
     void getColor(double x, double y, GfxColor *color) const;
@@ -1014,7 +972,7 @@ protected:
 
 private:
     double x0, y0, x1, y1;
-    const std::array<double, 6> matrix;
+    double matrix[6];
     std::vector<std::unique_ptr<Function>> funcs;
 };
 
@@ -1029,9 +987,9 @@ public:
     explicit GfxAxialShading(const GfxAxialShading *shading);
     ~GfxAxialShading() override;
 
-    static std::unique_ptr<GfxAxialShading> parse(GfxResources *res, Dict *dict, OutputDev *out, GfxState *state);
+    static GfxAxialShading *parse(GfxResources *res, Dict *dict, OutputDev *out, GfxState *state);
 
-    std::unique_ptr<GfxShading> copy() const override;
+    GfxShading *copy() const override;
 
     void getCoords(double *x0A, double *y0A, double *x1A, double *y1A) const
     {
@@ -1060,9 +1018,9 @@ public:
     explicit GfxRadialShading(const GfxRadialShading *shading);
     ~GfxRadialShading() override;
 
-    static std::unique_ptr<GfxRadialShading> parse(GfxResources *res, Dict *dict, OutputDev *out, GfxState *state);
+    static GfxRadialShading *parse(GfxResources *res, Dict *dict, OutputDev *out, GfxState *state);
 
-    std::unique_ptr<GfxShading> copy() const override;
+    GfxShading *copy() const override;
 
     void getCoords(double *x0A, double *y0A, double *r0A, double *x1A, double *y1A, double *r1A) const
     {
@@ -1099,9 +1057,9 @@ public:
     explicit GfxGouraudTriangleShading(const GfxGouraudTriangleShading *shading);
     ~GfxGouraudTriangleShading() override;
 
-    static std::unique_ptr<GfxGouraudTriangleShading> parse(GfxResources *res, int typeA, Dict *dict, Stream *str, OutputDev *out, GfxState *state);
+    static GfxGouraudTriangleShading *parse(GfxResources *res, int typeA, Dict *dict, Stream *str, OutputDev *out, GfxState *state);
 
-    std::unique_ptr<GfxShading> copy() const override;
+    GfxShading *copy() const override;
 
     int getNTriangles() const { return nTriangles; }
 
@@ -1191,9 +1149,9 @@ public:
     explicit GfxPatchMeshShading(const GfxPatchMeshShading *shading);
     ~GfxPatchMeshShading() override;
 
-    static std::unique_ptr<GfxPatchMeshShading> parse(GfxResources *res, int typeA, Dict *dict, Stream *str, OutputDev *out, GfxState *state);
+    static GfxPatchMeshShading *parse(GfxResources *res, int typeA, Dict *dict, Stream *str, OutputDev *out, GfxState *state);
 
-    std::unique_ptr<GfxShading> copy() const override;
+    GfxShading *copy() const override;
 
     int getNPatches() const { return nPatches; }
     const GfxPatch *getPatch(int i) const { return &patches[i]; }
@@ -1237,7 +1195,7 @@ class POPPLER_PRIVATE_EXPORT GfxImageColorMap
 {
 public:
     // Constructor.
-    GfxImageColorMap(int bitsA, Object *decode, std::unique_ptr<GfxColorSpace> &&colorSpaceA);
+    GfxImageColorMap(int bitsA, Object *decode, GfxColorSpace *colorSpaceA);
 
     // Destructor.
     ~GfxImageColorMap();
@@ -1252,7 +1210,7 @@ public:
     bool isOk() const { return ok; }
 
     // Get the color space.
-    GfxColorSpace *getColorSpace() { return colorSpace.get(); }
+    GfxColorSpace *getColorSpace() { return colorSpace; }
 
     // Get stream decoding info.
     int getNumPixelComps() const { return nComps; }
@@ -1290,7 +1248,7 @@ public:
 private:
     explicit GfxImageColorMap(const GfxImageColorMap *colorMap);
 
-    std::unique_ptr<GfxColorSpace> colorSpace; // the image color space
+    GfxColorSpace *colorSpace; // the image color space
     int bits; // bits per component
     int nComps; // number of components in a pixel
     GfxColorSpace *colorSpace2; // secondary color space
@@ -1424,38 +1382,6 @@ private:
 };
 
 //------------------------------------------------------------------------
-// GfxXYZ2DisplayTransforms
-//------------------------------------------------------------------------
-
-#ifdef USE_CMS
-
-class POPPLER_PRIVATE_EXPORT GfxXYZ2DisplayTransforms
-{
-public:
-    // Constructor.
-    explicit GfxXYZ2DisplayTransforms(const GfxLCMSProfilePtr &displayProfileA);
-
-    // Accessors.
-    GfxLCMSProfilePtr getDisplayProfile() const { return displayProfile; }
-    std::shared_ptr<GfxColorTransform> getRelCol() const { return XYZ2DisplayTransformRelCol; }
-    std::shared_ptr<GfxColorTransform> getAbsCol() const { return XYZ2DisplayTransformAbsCol; }
-    std::shared_ptr<GfxColorTransform> getSat() const { return XYZ2DisplayTransformSat; }
-    std::shared_ptr<GfxColorTransform> getPerc() const { return XYZ2DisplayTransformPerc; }
-
-private:
-    static GfxLCMSProfilePtr XYZProfile;
-
-    GfxLCMSProfilePtr displayProfile;
-
-    std::shared_ptr<GfxColorTransform> XYZ2DisplayTransformRelCol;
-    std::shared_ptr<GfxColorTransform> XYZ2DisplayTransformAbsCol;
-    std::shared_ptr<GfxColorTransform> XYZ2DisplayTransformSat;
-    std::shared_ptr<GfxColorTransform> XYZ2DisplayTransformPerc;
-};
-
-#endif
-
-//------------------------------------------------------------------------
 // GfxState
 //------------------------------------------------------------------------
 
@@ -1520,19 +1446,6 @@ public:
         GfxSubpath *curSubPath;
     };
 
-    enum LineJoinStyle
-    {
-        LineJoinMitre,
-        LineJoinRound,
-        LineJoinBevel
-    };
-
-    enum LineCapStyle
-    {
-        LineCapButt,
-        LineCapRound,
-        LineCapProjecting
-    };
     // Construct a default GfxState, for a device with resolution <hDPI>
     // x <vDPI>, page box <pageBox>, page rotation <rotateA>, and
     // coordinate system specified by <upsideDown>.
@@ -1569,17 +1482,17 @@ public:
     void getFillDeviceN(GfxColor *deviceN) { fillColorSpace->getDeviceN(&fillColor, deviceN); }
     void getStrokeCMYK(GfxCMYK *cmyk) { strokeColorSpace->getCMYK(&strokeColor, cmyk); }
     void getStrokeDeviceN(GfxColor *deviceN) { strokeColorSpace->getDeviceN(&strokeColor, deviceN); }
-    GfxColorSpace *getFillColorSpace() { return fillColorSpace.get(); }
-    GfxColorSpace *getStrokeColorSpace() { return strokeColorSpace.get(); }
-    GfxPattern *getFillPattern() { return fillPattern.get(); }
-    GfxPattern *getStrokePattern() { return strokePattern.get(); }
+    GfxColorSpace *getFillColorSpace() { return fillColorSpace; }
+    GfxColorSpace *getStrokeColorSpace() { return strokeColorSpace; }
+    GfxPattern *getFillPattern() { return fillPattern; }
+    GfxPattern *getStrokePattern() { return strokePattern; }
     GfxBlendMode getBlendMode() const { return blendMode; }
     double getFillOpacity() const { return fillOpacity; }
     double getStrokeOpacity() const { return strokeOpacity; }
     bool getFillOverprint() const { return fillOverprint; }
     bool getStrokeOverprint() const { return strokeOverprint; }
     int getOverprintMode() const { return overprintMode; }
-    const std::vector<std::unique_ptr<Function>> &getTransfer() { return transfer; }
+    Function **getTransfer() { return transfer; }
     double getLineWidth() const { return lineWidth; }
     const std::vector<double> &getLineDash(double *start)
     {
@@ -1587,8 +1500,8 @@ public:
         return lineDash;
     }
     int getFlatness() const { return flatness; }
-    LineJoinStyle getLineJoin() const { return lineJoin; }
-    LineCapStyle getLineCap() const { return lineCap; }
+    int getLineJoin() const { return lineJoin; }
+    int getLineCap() const { return lineCap; }
     double getMiterLimit() const { return miterLimit; }
     bool getStrokeAdjust() const { return strokeAdjust; }
     bool getAlphaIsShape() const { return alphaIsShape; }
@@ -1607,8 +1520,6 @@ public:
     void setPath(GfxPath *pathA);
     double getCurX() const { return curX; }
     double getCurY() const { return curY; }
-    double getCurTextX() const { return curTextX; }
-    double getCurTextY() const { return curTextY; }
     void getClipBBox(double *xMin, double *yMin, double *xMax, double *yMax) const
     {
         *xMin = clipXMin;
@@ -1654,24 +1565,24 @@ public:
     void setCTM(double a, double b, double c, double d, double e, double f);
     void concatCTM(double a, double b, double c, double d, double e, double f);
     void shiftCTMAndClip(double tx, double ty);
-    void setFillColorSpace(std::unique_ptr<GfxColorSpace> &&colorSpace);
-    void setStrokeColorSpace(std::unique_ptr<GfxColorSpace> &&colorSpace);
+    void setFillColorSpace(GfxColorSpace *colorSpace);
+    void setStrokeColorSpace(GfxColorSpace *colorSpace);
     void setFillColor(const GfxColor *color) { fillColor = *color; }
     void setStrokeColor(const GfxColor *color) { strokeColor = *color; }
-    void setFillPattern(std::unique_ptr<GfxPattern> &&pattern);
-    void setStrokePattern(std::unique_ptr<GfxPattern> &&pattern);
+    void setFillPattern(GfxPattern *pattern);
+    void setStrokePattern(GfxPattern *pattern);
     void setBlendMode(GfxBlendMode mode) { blendMode = mode; }
     void setFillOpacity(double opac) { fillOpacity = opac; }
     void setStrokeOpacity(double opac) { strokeOpacity = opac; }
     void setFillOverprint(bool op) { fillOverprint = op; }
     void setStrokeOverprint(bool op) { strokeOverprint = op; }
     void setOverprintMode(int op) { overprintMode = op; }
-    void setTransfer(std::vector<std::unique_ptr<Function>> funcs);
+    void setTransfer(Function **funcs);
     void setLineWidth(double width) { lineWidth = width; }
     void setLineDash(std::vector<double> &&dash, double start);
     void setFlatness(int flatness1) { flatness = flatness1; }
-    void setLineJoin(int lineJoin1) { lineJoin = static_cast<LineJoinStyle>(lineJoin1); }
-    void setLineCap(int lineCap1) { lineCap = static_cast<LineCapStyle>(lineCap1); }
+    void setLineJoin(int lineJoin1) { lineJoin = lineJoin1; }
+    void setLineCap(int lineCap1) { lineCap = lineCap1; }
     void setMiterLimit(double limit) { miterLimit = limit; }
     void setStrokeAdjust(bool sa) { strokeAdjust = sa; }
     void setAlphaIsShape(bool ais) { alphaIsShape = ais; }
@@ -1697,40 +1608,39 @@ public:
 #ifdef USE_CMS
     void setDisplayProfile(const GfxLCMSProfilePtr &localDisplayProfileA);
     GfxLCMSProfilePtr getDisplayProfile() { return localDisplayProfile; }
-    void setXYZ2DisplayTransforms(std::shared_ptr<GfxXYZ2DisplayTransforms> transforms);
     std::shared_ptr<GfxColorTransform> getXYZ2DisplayTransform();
     int getCmsRenderingIntent();
     static GfxLCMSProfilePtr sRGBProfile;
 #endif
 
-    void setDefaultGrayColorSpace(std::unique_ptr<GfxColorSpace> &&cs) { defaultGrayColorSpace = std::move(cs); }
+    void setDefaultGrayColorSpace(GfxColorSpace *cs) { defaultGrayColorSpace = cs; }
 
-    void setDefaultRGBColorSpace(std::unique_ptr<GfxColorSpace> &&cs) { defaultRGBColorSpace = std::move(cs); }
+    void setDefaultRGBColorSpace(GfxColorSpace *cs) { defaultRGBColorSpace = cs; }
 
-    void setDefaultCMYKColorSpace(std::unique_ptr<GfxColorSpace> &&cs) { defaultCMYKColorSpace = std::move(cs); }
+    void setDefaultCMYKColorSpace(GfxColorSpace *cs) { defaultCMYKColorSpace = cs; }
 
-    std::unique_ptr<GfxColorSpace> copyDefaultGrayColorSpace()
+    GfxColorSpace *copyDefaultGrayColorSpace()
     {
         if (defaultGrayColorSpace) {
             return defaultGrayColorSpace->copy();
         }
-        return std::make_unique<GfxDeviceGrayColorSpace>();
+        return new GfxDeviceGrayColorSpace();
     }
 
-    std::unique_ptr<GfxColorSpace> copyDefaultRGBColorSpace()
+    GfxColorSpace *copyDefaultRGBColorSpace()
     {
         if (defaultRGBColorSpace) {
             return defaultRGBColorSpace->copy();
         }
-        return std::make_unique<GfxDeviceRGBColorSpace>();
+        return new GfxDeviceRGBColorSpace();
     }
 
-    std::unique_ptr<GfxColorSpace> copyDefaultCMYKColorSpace()
+    GfxColorSpace *copyDefaultCMYKColorSpace()
     {
         if (defaultCMYKColorSpace) {
             return defaultCMYKColorSpace->copy();
         }
-        return std::make_unique<GfxDeviceCMYKColorSpace>();
+        return new GfxDeviceCMYKColorSpace();
     }
 
     // Add to path.
@@ -1751,14 +1661,19 @@ public:
     void clipToRect(double xMin, double yMin, double xMax, double yMax);
 
     // Text position.
+    void textSetPos(double tx, double ty)
+    {
+        lineX = tx;
+        lineY = ty;
+    }
     void textMoveTo(double tx, double ty)
     {
         lineX = tx;
         lineY = ty;
-        textTransform(tx, ty, &curTextX, &curTextY);
+        textTransform(tx, ty, &curX, &curY);
     }
     void textShift(double tx, double ty);
-    void textShiftWithUserCoords(double dx, double dy);
+    void shift(double dx, double dy);
 
     // Push/pop GfxState on/off stack.
     GfxState *save();
@@ -1769,7 +1684,7 @@ public:
     // Misc
     bool parseBlendMode(Object *obj, GfxBlendMode *mode);
 
-    std::unique_ptr<ReusablePathIterator> getReusablePath() { return std::make_unique<ReusablePathIterator>(path); }
+    ReusablePathIterator *getReusablePath() { return new ReusablePathIterator(path); }
 
 private:
     double hDPI, vDPI; // resolution
@@ -1778,29 +1693,29 @@ private:
     double pageWidth, pageHeight; // page size (pixels)
     int rotate; // page rotation angle
 
-    std::unique_ptr<GfxColorSpace> fillColorSpace; // fill color space
-    std::unique_ptr<GfxColorSpace> strokeColorSpace; // stroke color space
+    GfxColorSpace *fillColorSpace; // fill color space
+    GfxColorSpace *strokeColorSpace; // stroke color space
     GfxColor fillColor; // fill color
     GfxColor strokeColor; // stroke color
-    std::unique_ptr<GfxPattern> fillPattern; // fill pattern
-    std::unique_ptr<GfxPattern> strokePattern; // stroke pattern
+    GfxPattern *fillPattern; // fill pattern
+    GfxPattern *strokePattern; // stroke pattern
     GfxBlendMode blendMode; // transparency blend mode
     double fillOpacity; // fill opacity
     double strokeOpacity; // stroke opacity
     bool fillOverprint; // fill overprint
     bool strokeOverprint; // stroke overprint
     int overprintMode; // overprint mode
-    std::vector<std::unique_ptr<Function>> transfer; // transfer function (entries may be: all
-                                                     //   nullptr = identity; last three nullptr =
-                                                     //   single function; all four non-nullptr =
-                                                     //   R,G,B,gray functions)
+    Function *transfer[4]; // transfer function (entries may be: all
+                           //   nullptr = identity; last three nullptr =
+                           //   single function; all four non-nullptr =
+                           //   R,G,B,gray functions)
 
     double lineWidth; // line width
     std::vector<double> lineDash; // line dash
     double lineDashStart;
     int flatness; // curve flatness
-    LineJoinStyle lineJoin; // line join style
-    LineCapStyle lineCap; // line cap style
+    int lineJoin; // line join style
+    int lineCap; // line cap style
     double miterLimit; // line miter limit
     bool strokeAdjust; // stroke adjustment
     bool alphaIsShape; // alpha is shape
@@ -1817,11 +1732,7 @@ private:
     int render; // text rendering mode
 
     GfxPath *path; // array of path elements
-    // Ideally we would not have curX and curTextX, but there are broken PDF producers that mix operators incorrectly
-    // and given that Adobe Reader renders them correctly we have decided to have two sets of coordinates to fix/workaround
-    // the rendering of those files
     double curX, curY; // current point (user coords)
-    double curTextX, curTextY; // start of current text line (user coords)
     double lineX, lineY; // start of current text line (text coords)
 
     double clipXMin, clipYMin, // bounding box for clip region
@@ -1834,12 +1745,16 @@ private:
 
 #ifdef USE_CMS
     GfxLCMSProfilePtr localDisplayProfile;
-    std::shared_ptr<GfxXYZ2DisplayTransforms> XYZ2DisplayTransforms;
+    std::shared_ptr<GfxColorTransform> XYZ2DisplayTransformRelCol;
+    std::shared_ptr<GfxColorTransform> XYZ2DisplayTransformAbsCol;
+    std::shared_ptr<GfxColorTransform> XYZ2DisplayTransformSat;
+    std::shared_ptr<GfxColorTransform> XYZ2DisplayTransformPerc;
+    static GfxLCMSProfilePtr XYZProfile;
 #endif
 
-    std::unique_ptr<GfxColorSpace> defaultGrayColorSpace;
-    std::unique_ptr<GfxColorSpace> defaultRGBColorSpace;
-    std::unique_ptr<GfxColorSpace> defaultCMYKColorSpace;
+    GfxColorSpace *defaultGrayColorSpace;
+    GfxColorSpace *defaultRGBColorSpace;
+    GfxColorSpace *defaultCMYKColorSpace;
 };
 
 #endif

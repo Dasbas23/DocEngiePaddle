@@ -16,12 +16,11 @@
 // Copyright (C) 2005 Kristian Høgsberg <krh@redhat.com>
 // Copyright (C) 2006 Krzysztof Kowalczyk <kkowalczyk@gmail.com>
 // Copyright (C) 2007-2008 Julien Rebetez <julienr@svn.gnome.org>
-// Copyright (C) 2010, 2017-2022, 2024 Albert Astals Cid <aacid@kde.org>
+// Copyright (C) 2010, 2017-2022 Albert Astals Cid <aacid@kde.org>
 // Copyright (C) 2010 Paweł Wiejacha <pawel.wiejacha@gmail.com>
 // Copyright (C) 2013 Thomas Freitag <Thomas.Freitag@alfa.de>
 // Copyright (C) 2017 Adrian Johnson <ajohnson@redneon.com>
 // Copyright (C) 2018 Adam Reichold <adam.reichold@t-online.de>
-// Copyright (C) 2025 Jonathan Hähne <jonathan.haehne@hotmail.com>
 //
 // To see a description of the changes please see the Changelog file that
 // came with your tarball or type make ChangeLog if you are building from git
@@ -61,27 +60,32 @@ public:
     // Get number of entries.
     int getLength() const { return static_cast<int>(entries.size()); }
 
-    // Add an entry. (Moves key into Dict.)
-    void add(std::string_view key, Object &&val);
+    // Add an entry. (Copies key into Dict.)
+    // val becomes a dead object after the call
+    void add(const char *key, Object &&val);
+
+    // Add an entry. (Takes ownership of key.)
+    void add(char *key, Object &&val) = delete;
 
     // Update the value of an existing entry, otherwise create it
-    void set(std::string_view key, Object &&val);
+    // val becomes a dead object after the call
+    void set(const char *key, Object &&val);
     // Remove an entry. This invalidate indexes
-    void remove(std::string_view key);
+    void remove(const char *key);
 
     // Check if dictionary is of specified type.
-    bool is(std::string_view type) const;
+    bool is(const char *type) const;
 
     // Look up an entry and return the value.  Returns a null object
     // if <key> is not in the dictionary.
-    Object lookup(std::string_view key, int recursion = 0) const;
+    Object lookup(const char *key, int recursion = 0) const;
     // Same as above but if the returned object is a fetched Ref returns such Ref in returnRef, otherwise returnRef is Ref::INVALID()
-    Object lookup(std::string_view key, Ref *returnRef, int recursion = 0) const;
+    Object lookup(const char *key, Ref *returnRef, int recursion = 0) const;
     // Look up an entry and return the value.  Returns a null object
     // if <key> is not in the dictionary or if it is a ref to a non encrypted object in a partially encrypted document
-    Object lookupEnsureEncryptedIfNeeded(std::string_view key) const;
-    const Object &lookupNF(std::string_view key) const;
-    bool lookupInt(std::string_view key, std::optional<std::string_view> alt_key, int *value) const;
+    Object lookupEnsureEncryptedIfNeeded(const char *key) const;
+    const Object &lookupNF(const char *key) const;
+    bool lookupInt(const char *key, const char *alt_key, int *value) const;
 
     // Iterative accessors.
     const char *getKey(int i) const { return entries[i].first.c_str(); }
@@ -97,12 +101,12 @@ public:
 
     XRef *getXRef() const { return xref; }
 
-    bool hasKey(std::string_view key) const;
+    bool hasKey(const char *key) const;
 
     // Returns a key name that is not in the dictionary
     // It will be suggestedKey itself if available
     // otherwise it will start adding 0, 1, 2, 3, etc. to suggestedKey until there's one available
-    std::string findAvailableKey(std::string_view suggestedKey);
+    std::string findAvailableKey(const std::string &suggestedKey);
 
 private:
     friend class Object; // for incRef/decRef
@@ -120,77 +124,8 @@ private:
     std::atomic_bool sorted;
     mutable std::recursive_mutex mutex;
 
-    const DictEntry *find(std::string_view key) const;
-    DictEntry *find(std::string_view key);
+    const DictEntry *find(const char *key) const;
+    DictEntry *find(const char *key);
 };
-
-//------------------------------------------------------------------------
-// Object Dict accessors.
-//------------------------------------------------------------------------
-
-inline int Object::dictGetLength() const
-{
-    OBJECT_TYPE_CHECK(objDict);
-    return dict->getLength();
-}
-
-inline void Object::dictAdd(std::string_view key, Object &&val)
-{
-    OBJECT_TYPE_CHECK(objDict);
-    dict->add(key, std::move(val));
-}
-
-inline void Object::dictSet(std::string_view key, Object &&val)
-{
-    OBJECT_TYPE_CHECK(objDict);
-    dict->set(key, std::move(val));
-}
-
-inline void Object::dictRemove(std::string_view key)
-{
-    OBJECT_TYPE_CHECK(objDict);
-    dict->remove(key);
-}
-
-inline bool Object::dictIs(std::string_view dictType) const
-{
-    OBJECT_TYPE_CHECK(objDict);
-    return dict->is(dictType);
-}
-
-inline bool Object::isDict(std::string_view dictType) const
-{
-    return type == objDict && dictIs(dictType);
-}
-
-inline Object Object::dictLookup(std::string_view key, int recursion) const
-{
-    OBJECT_TYPE_CHECK(objDict);
-    return dict->lookup(key, recursion);
-}
-
-inline const Object &Object::dictLookupNF(std::string_view key) const
-{
-    OBJECT_TYPE_CHECK(objDict);
-    return dict->lookupNF(key);
-}
-
-inline const char *Object::dictGetKey(int i) const
-{
-    OBJECT_TYPE_CHECK(objDict);
-    return dict->getKey(i);
-}
-
-inline Object Object::dictGetVal(int i) const
-{
-    OBJECT_TYPE_CHECK(objDict);
-    return dict->getVal(i);
-}
-
-inline const Object &Object::dictGetValNF(int i) const
-{
-    OBJECT_TYPE_CHECK(objDict);
-    return dict->getValNF(i);
-}
 
 #endif

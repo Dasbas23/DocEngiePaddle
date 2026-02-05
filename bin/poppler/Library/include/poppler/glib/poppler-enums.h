@@ -47,15 +47,6 @@ GType poppler_annot_free_text_quadding_get_type (void) G_GNUC_CONST;
 POPPLER_PUBLIC
 GType poppler_annot_stamp_icon_get_type (void) G_GNUC_CONST;
 #define POPPLER_TYPE_ANNOT_STAMP_ICON (poppler_annot_stamp_icon_get_type ())
-POPPLER_PUBLIC
-GType poppler_stretch_get_type (void) G_GNUC_CONST;
-#define POPPLER_TYPE_STRETCH (poppler_stretch_get_type ())
-POPPLER_PUBLIC
-GType poppler_weight_get_type (void) G_GNUC_CONST;
-#define POPPLER_TYPE_WEIGHT (poppler_weight_get_type ())
-POPPLER_PUBLIC
-GType poppler_style_get_type (void) G_GNUC_CONST;
-#define POPPLER_TYPE_STYLE (poppler_style_get_type ())
 
 /* enumerations from "poppler-document.h" */
 POPPLER_PUBLIC
@@ -186,9 +177,6 @@ GType poppler_page_transition_direction_get_type (void) G_GNUC_CONST;
 POPPLER_PUBLIC
 GType poppler_selection_style_get_type (void) G_GNUC_CONST;
 #define POPPLER_TYPE_SELECTION_STYLE (poppler_selection_style_get_type ())
-POPPLER_PUBLIC
-GType poppler_render_annots_flags_get_type (void) G_GNUC_CONST;
-#define POPPLER_TYPE_RENDER_ANNOTS_FLAGS (poppler_render_annots_flags_get_type ())
 POPPLER_PUBLIC
 GType poppler_print_flags_get_type (void) G_GNUC_CONST;
 #define POPPLER_TYPE_PRINT_FLAGS (poppler_print_flags_get_type ())

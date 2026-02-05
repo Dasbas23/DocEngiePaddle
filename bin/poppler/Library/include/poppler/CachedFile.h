@@ -8,8 +8,7 @@
 //
 // Copyright 2009 Stefan Thomas <thomas@eload24.com>
 // Copyright 2010 Hib Eris <hib@hiberis.nl>
-// Copyright 2010, 2018-2020, 2022, 2025 Albert Astals Cid <aacid@kde.org>
-// Copyright 2025 g10 Code GmbH, Author: Sune Stolborg Vuorela <sune@vuorela.dk>
+// Copyright 2010, 2018-2020, 2022 Albert Astals Cid <aacid@kde.org>
 //
 //========================================================================
 
@@ -46,7 +45,7 @@ class POPPLER_PRIVATE_EXPORT CachedFile
     friend class CachedFileWriter;
 
 public:
-    explicit CachedFile(std::unique_ptr<CachedFileLoader> &&cacheLoader);
+    explicit CachedFile(CachedFileLoader *cacheLoader);
 
     CachedFile(const CachedFile &) = delete;
     CachedFile &operator=(const CachedFile &) = delete;
@@ -58,9 +57,13 @@ public:
     size_t write(const char *ptr, size_t size, size_t fromByte);
     int cache(const std::vector<ByteRange> &ranges);
 
-    ~CachedFile();
+    // Reference counting.
+    void incRefCnt();
+    void decRefCnt();
 
 private:
+    ~CachedFile();
+
     enum ChunkState
     {
         chunkStateNew = 0,
@@ -75,12 +78,14 @@ private:
 
     int cache(size_t offset, size_t length);
 
-    const std::unique_ptr<CachedFileLoader> loader;
+    CachedFileLoader *loader;
 
     size_t length;
     size_t streamPos;
 
-    std::vector<Chunk> chunks;
+    std::vector<Chunk> *chunks;
+
+    int refCnt; // reference count
 };
 
 //------------------------------------------------------------------------
@@ -99,7 +104,7 @@ public:
     // The caller is responsible for deleting the cachedFile and chunksA.
     CachedFileWriter(CachedFile *cachedFile, std::vector<int> *chunksA);
 
-    ~CachedFileWriter() = default;
+    ~CachedFileWriter();
 
     // Writes size bytes from ptr to cachedFile, returns number of bytes written.
     size_t write(const char *ptr, size_t size);

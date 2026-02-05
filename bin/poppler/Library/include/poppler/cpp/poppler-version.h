@@ -21,9 +21,9 @@
 
 #include "poppler-global.h"
 
-#define POPPLER_VERSION "25.12.0"
-#define POPPLER_VERSION_MAJOR 25
-#define POPPLER_VERSION_MINOR 12
+#define POPPLER_VERSION "24.02.0"
+#define POPPLER_VERSION_MAJOR 24
+#define POPPLER_VERSION_MINOR 2
 #define POPPLER_VERSION_MICRO 0
 
 namespace poppler

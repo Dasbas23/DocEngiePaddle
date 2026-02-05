@@ -11,14 +11,13 @@
 // All changes made under the Poppler project to this file are licensed
 // under GPL version 2 or later
 //
-// Copyright (C) 2006, 2010, 2019, 2020, 2025 Albert Astals Cid <aacid@kde.org>
+// Copyright (C) 2006, 2010, 2019, 2020 Albert Astals Cid <aacid@kde.org>
 // Copyright (C) 2008 Tomas Are Haavet <tomasare@gmail.com>
 // Copyright (C) 2009, 2011-2013 Thomas Freitag <Thomas.Freitag@alfa.de>
 // Copyright (C) 2009 Stefan Thomas <thomas@eload24.com>
 // Copyright (C) 2010 William Bader <williambader@hotmail.com>
 // Copyright (C) 2017 Adrian Johnson <ajohnson@redneon.com>
 // Copyright (C) 2018 Stefan Brüns <stefan.bruens@rwth-aachen.de>
-// Copyright (C) 2025 Adam Sampson <ats@offog.org>
 //
 // To see a description of the changes please see the Changelog file that
 // came with your tarball or type make ChangeLog if you are building from git
@@ -190,6 +189,17 @@ static inline bool splashColorEqual(SplashColorConstPtr dest, SplashColorConstPt
     return true;
 }
 
+static inline void splashColorXor(SplashColorPtr dest, SplashColorConstPtr src)
+{
+    dest[0] ^= src[0];
+    dest[1] ^= src[1];
+    dest[2] ^= src[2];
+    dest[3] ^= src[3];
+    for (int i = 4; i < SPOT_NCOMPS + 4; i++) {
+        dest[i] ^= src[i];
+    }
+}
+
 //------------------------------------------------------------------------
 // blend functions
 //------------------------------------------------------------------------
@@ -212,6 +222,9 @@ struct SplashScreenParams
     SplashScreenType type;
     int size;
     int dotRadius;
+    SplashCoord gamma;
+    SplashCoord blackThreshold;
+    SplashCoord whiteThreshold;
 };
 
 //------------------------------------------------------------------------

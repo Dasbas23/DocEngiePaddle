@@ -21,7 +21,7 @@
 // Copyright (C) 2008 Hugo Mercier <hmercier31@gmail.com>
 // Copyright (C) 2008 Pino Toscano <pino@kde.org>
 // Copyright (C) 2008 Tomas Are Haavet <tomasare@gmail.com>
-// Copyright (C) 2009-2011, 2013, 2016-2025 Albert Astals Cid <aacid@kde.org>
+// Copyright (C) 2009-2011, 2013, 2016-2023 Albert Astals Cid <aacid@kde.org>
 // Copyright (C) 2012, 2013 Fabio D'Urso <fabiodurso@hotmail.it>
 // Copyright (C) 2012, 2015 Tobias Koenig <tokoe@kdab.com>
 // Copyright (C) 2013 Thomas Freitag <Thomas.Freitag@alfa.de>
@@ -33,7 +33,7 @@
 // Copyright (C) 2018 Adam Reichold <adam.reichold@t-online.de>
 // Copyright (C) 2019 Umang Malik <umang99m@gmail.com>
 // Copyright (C) 2019 João Netto <joaonetto901@gmail.com>
-// Copyright (C) 2020, 2025 Nelson Benítez León <nbenitezl@gmail.com>
+// Copyright (C) 2020 Nelson Benítez León <nbenitezl@gmail.com>
 // Copyright (C) 2020 Klarälvdalens Datakonsult AB, a KDAB Group company, <info@kdab.com>. Work sponsored by Technische Universität Dresden
 // Copyright (C) 2020 Katarina Behrens <Katarina.Behrens@cib.de>
 // Copyright (C) 2020 Thorsten Behrens <Thorsten.Behrens@CIB.de>
@@ -42,11 +42,6 @@
 // Copyright (C) 2021 Mahmoud Ahmed Khalil <mahmoudkhalil11@gmail.com>
 // Copyright (C) 2021 Georgiy Sgibnev <georgiy@sgibnev.com>. Work sponsored by lab50.net.
 // Copyright (C) 2022 Martin <martinbts@gmx.net>
-// Copyright (C) 2024 Erich E. Hoover <erich.e.hoover@gmail.com>
-// Copyright (C) 2024 Carsten Emde <ce@ceek.de>
-// Copyright (C) 2024, 2025 Lucas Baudin <lucas.baudin@ensae.fr>
-// Copyright (C) 2024, 2025 g10 Code GmbH, Author: Sune Stolborg Vuorela <sune@vuorela.dk>
-// Copyright (C) 2025 Juraj Šarinay <juraj@sarinay.com>
 //
 // To see a description of the changes please see the Changelog file that
 // came with your tarball or type make ChangeLog if you are building from git
@@ -56,9 +51,8 @@
 #ifndef ANNOT_H
 #define ANNOT_H
 
-#include <array>
-#include <atomic>
 #include <memory>
+#include <atomic>
 #include <mutex>
 #include <vector>
 
@@ -138,7 +132,7 @@ class POPPLER_PRIVATE_EXPORT AnnotPath
 {
 public:
     AnnotPath();
-    explicit AnnotPath(const Array &array);
+    explicit AnnotPath(Array *array);
     explicit AnnotPath(std::vector<AnnotCoord> &&coords);
     ~AnnotPath();
 
@@ -147,12 +141,13 @@ public:
 
     double getX(int coord) const;
     double getY(int coord) const;
+    AnnotCoord *getCoord(int coord);
     int getCoordsLength() const { return coords.size(); }
 
 protected:
     std::vector<AnnotCoord> coords;
 
-    void parsePathArray(const Array &array);
+    void parsePathArray(Array *array);
 };
 
 //------------------------------------------------------------------------
@@ -218,7 +213,7 @@ private:
 };
 
 //------------------------------------------------------------------------
-// AnnotQuadrilaterals
+// AnnotQuadrilateral
 //------------------------------------------------------------------------
 
 class POPPLER_PRIVATE_EXPORT AnnotQuadrilaterals
@@ -233,21 +228,21 @@ public:
         AnnotCoord coord1, coord2, coord3, coord4;
     };
 
-    AnnotQuadrilaterals(const Array &array, PDFRectangle *rect);
+    AnnotQuadrilaterals(Array *array, PDFRectangle *rect);
     AnnotQuadrilaterals(std::unique_ptr<AnnotQuadrilateral[]> &&quads, int quadsLength);
     ~AnnotQuadrilaterals();
 
     AnnotQuadrilaterals(const AnnotQuadrilaterals &) = delete;
     AnnotQuadrilaterals &operator=(const AnnotQuadrilaterals &other) = delete;
 
-    double getX1(int quadrilateral) const;
-    double getY1(int quadrilateral) const;
-    double getX2(int quadrilateral) const;
-    double getY2(int quadrilateral) const;
-    double getX3(int quadrilateral) const;
-    double getY3(int quadrilateral) const;
-    double getX4(int quadrilateral) const;
-    double getY4(int quadrilateral) const;
+    double getX1(int quadrilateral);
+    double getY1(int quadrilateral);
+    double getX2(int quadrilateral);
+    double getY2(int quadrilateral);
+    double getX3(int quadrilateral);
+    double getY3(int quadrilateral);
+    double getX4(int quadrilateral);
+    double getY4(int quadrilateral);
     int getQuadrilateralsLength() const { return quadrilateralsLength; }
 
 protected:
@@ -312,7 +307,7 @@ class POPPLER_PRIVATE_EXPORT AnnotBorderArray : public AnnotBorder
 {
 public:
     AnnotBorderArray();
-    explicit AnnotBorderArray(const Array &array);
+    explicit AnnotBorderArray(Array *array);
 
     void setHorizontalCorner(double hc) { horizontalCorner = hc; }
     void setVerticalCorner(double vc) { verticalCorner = vc; }
@@ -373,17 +368,17 @@ public:
     explicit AnnotColor(double gray);
     AnnotColor(double r, double g, double b);
     AnnotColor(double c, double m, double y, double k);
-    explicit AnnotColor(const Array &array, int adjust = 0);
+    explicit AnnotColor(Array *array, int adjust = 0);
 
     void adjustColor(int adjust);
 
     AnnotColorSpace getSpace() const { return (AnnotColorSpace)length; }
-    const std::array<double, 4> &getValues() const { return values; }
+    const double *getValues() const { return values; }
 
     Object writeToObject(XRef *xref) const;
 
 private:
-    std::array<double, 4> values;
+    double values[4];
     int length;
 };
 
@@ -555,7 +550,7 @@ public:
 
     // The following functions operate on coords relative to [origX origY]
     void extendTo(double x, double y);
-    std::array<double, 4> getBBoxRect() const;
+    void getBBoxRect(double bbox[4]) const;
 
     // Get boundaries in page coordinates
     double getPageXMin() const;
@@ -582,8 +577,8 @@ public:
     AnnotAppearanceBuilder(const AnnotAppearanceBuilder &) = delete;
     AnnotAppearanceBuilder &operator=(const AnnotAppearanceBuilder &) = delete;
 
-    void setDrawColor(const AnnotColor &color, bool fill);
-    void setLineStyleForBorder(const AnnotBorder &border);
+    void setDrawColor(const AnnotColor *color, bool fill);
+    void setLineStyleForBorder(const AnnotBorder *border);
     void setTextFont(const Object &fontName, double fontSize);
     void drawCircle(double cx, double cy, double r, bool fill);
     void drawEllipse(double cx, double cy, double rx, double ry, bool fill, bool stroke);
@@ -606,7 +601,6 @@ public:
     void appendf(const char *fmt, ...) GOOSTRING_FORMAT;
 
     const GooString *buffer() const;
-    bool getAddedDingbatsResource() const { return addedDingbatsResource; }
 
 private:
     enum DrawTextFlags
@@ -627,14 +621,13 @@ private:
                              XRef *xref, Dict *resourcesDict);
     bool drawSignatureFieldText(const FormFieldSignature *field, const Form *form, const GfxResources *resources, const GooString *da, const AnnotBorder *border, const AnnotAppearanceCharacs *appearCharacs, const PDFRectangle *rect,
                                 XRef *xref, Dict *resourcesDict);
-    void drawSignatureFieldText(const std::string &text, const Form *form, const DefaultAppearance &da, const AnnotBorder *border, const PDFRectangle *rect, XRef *xref, Dict *resourcesDict, double leftMargin, bool centerVertically,
+    void drawSignatureFieldText(const GooString &text, const Form *form, const DefaultAppearance &da, const AnnotBorder *border, const PDFRectangle *rect, XRef *xref, Dict *resourcesDict, double leftMargin, bool centerVertically,
                                 bool centerHorizontally);
     bool drawText(const GooString *text, const Form *form, const GooString *da, const GfxResources *resources, const AnnotBorder *border, const AnnotAppearanceCharacs *appearCharacs, const PDFRectangle *rect,
                   const VariableTextQuadding quadding, XRef *xref, Dict *resourcesDict, const int flags = NoDrawTextFlags, const int nCombs = 0);
     void drawArrowPath(double x, double y, const Matrix &m, int orientation = 1);
 
-    std::unique_ptr<GooString> appearBuf;
-    bool addedDingbatsResource;
+    GooString *appearBuf;
 };
 
 //------------------------------------------------------------------------
@@ -723,7 +716,8 @@ public:
     Annot(PDFDoc *docA, Object &&dictObject, const Object *obj);
     bool isOk() { return ok; }
 
-    static double calculateFontSize(const Form *form, const GfxFont *font, const GooString *text, const double wMax, const double hMax, const bool forceZapfDingbats = {});
+    void incRefCnt();
+    void decRefCnt();
 
     virtual void draw(Gfx *gfx, bool printing);
     // Get the resource dict of the appearance stream
@@ -736,14 +730,14 @@ public:
     double getXMax();
     double getYMax();
 
-    void setRect(const PDFRectangle &rect);
+    void setRect(const PDFRectangle *rect);
     void setRect(double x1, double y1, double x2, double y2);
 
     // Sets the annot contents to new_content
     // new_content should never be NULL
     virtual void setContents(std::unique_ptr<GooString> &&new_content);
     void setName(GooString *new_name);
-    void setModified(std::unique_ptr<GooString> new_modified);
+    void setModified(GooString *new_modified);
     void setFlags(unsigned int new_flags);
 
     void setBorder(std::unique_ptr<AnnotBorder> &&new_border);
@@ -766,7 +760,6 @@ public:
     unsigned int getFlags() const { return flags; }
     Object getAppearance() const;
     void setNewAppearance(Object &&newAppearance);
-    void setNewAppearance(Object &&newAppearance, bool keepAppearState);
     AnnotAppearance *getAppearStreams() const { return appearStreams.get(); }
     const GooString *getAppearState() const { return appearState.get(); }
     AnnotBorder *getBorder() const { return border.get(); }
@@ -779,9 +772,7 @@ public:
     bool inRect(double x, double y) const;
 
     // If newFontNeeded is not null, it will contain whether the given font has glyphs to represent the needed text
-    static void layoutText(const GooString *text, GooString *outBuf, size_t *i, const GfxFont &font, double *width, double widthLimit, int *charCount, bool noReencode, bool *newFontNeeded = nullptr);
-
-    virtual ~Annot();
+    static void layoutText(const GooString *text, GooString *outBuf, int *i, const GfxFont &font, double *width, double widthLimit, int *charCount, bool noReencode, bool *newFontNeeded = nullptr);
 
 private:
     void readArrayNum(Object *pdfArray, int key, double *value);
@@ -791,9 +782,10 @@ private:
     void setPage(int pageIndex, bool updateP); // Called by Page::addAnnot and Annots ctor
 
 protected:
+    virtual ~Annot();
     virtual void removeReferencedObjects(); // Called by Page::removeAnnot
-    Object createForm(const GooString *appearBuf, const std::array<double, 4> &bbox, bool transparencyGroup, Dict *resDict);
-    Object createForm(const GooString *appearBuf, const std::array<double, 4> &bbox, bool transparencyGroup, Object &&resDictObject); // overload to support incRef/decRef
+    Object createForm(const GooString *appearBuf, const double *bbox, bool transparencyGroup, Dict *resDict);
+    Object createForm(const GooString *appearBuf, const double *bbox, bool transparencyGroup, Object &&resDictObject); // overload to support incRef/decRef
     Dict *createResourcesDict(const char *formName, Object &&formStream, const char *stateName, double opacity, const char *blendMode);
     bool isVisible(bool printing);
     int getRotation() const;
@@ -806,6 +798,8 @@ protected:
     virtual void invalidateAppearance();
 
     Object annotObj;
+
+    std::atomic_int refCnt;
 
     // required data
     AnnotSubtype type; // Annotation type
@@ -835,7 +829,6 @@ protected:
     mutable std::recursive_mutex mutex;
 
     bool hasBeenUpdated = false;
-    Ref updatedAppearanceStream = Ref::INVALID(); // {-1,-1} if updateAppearanceStream has never been called
 };
 
 //------------------------------------------------------------------------
@@ -880,7 +873,7 @@ public:
 
     // getters
     const GooString *getLabel() const { return label.get(); }
-    std::shared_ptr<AnnotPopup> getPopup() const { return popup; }
+    AnnotPopup *getPopup() const { return popup.get(); }
     double getOpacity() const { return opacity; }
     // getRC
     const GooString *getDate() const { return date.get(); }
@@ -891,16 +884,16 @@ public:
     AnnotExternalDataType getExData() const { return exData; }
 
     // The annotation takes the ownership of new_popup
-    void setPopup(std::shared_ptr<AnnotPopup> new_popup);
+    void setPopup(std::unique_ptr<AnnotPopup> &&new_popup);
     void setLabel(std::unique_ptr<GooString> &&new_label);
     void setOpacity(double opacityA);
-    void setDate(std::unique_ptr<GooString> new_date);
+    void setDate(GooString *new_date);
 
 protected:
     void removeReferencedObjects() override;
 
     std::unique_ptr<GooString> label; // T            (Default author)
-    std::shared_ptr<AnnotPopup> popup; // Popup
+    std::unique_ptr<AnnotPopup> popup; // Popup
     double opacity; // CA           (Default 1.0)
     // RC
     std::unique_ptr<GooString> date; // CreationDate
@@ -945,17 +938,17 @@ public:
 
     // getters
     bool getOpen() const { return open; }
-    const std::string &getIcon() const { return icon; }
+    const GooString *getIcon() const { return icon.get(); }
     AnnotTextState getState() const { return state; }
 
     void setOpen(bool openA);
-    void setIcon(const std::string &new_icon);
+    void setIcon(GooString *new_icon);
 
 private:
     void initialize(PDFDoc *docA, Dict *dict);
 
     bool open; // Open       (Default false)
-    std::string icon; // Name       (Default Note)
+    std::unique_ptr<GooString> icon; // Name       (Default Note)
     AnnotTextState state; // State      (Default Umarked if
                           //             StateModel Marked
                           //             None if StareModel Review)
@@ -1075,7 +1068,7 @@ public:
     void setDefaultAppearance(const DefaultAppearance &da);
     void setQuadding(VariableTextQuadding new_quadding);
     void setStyleString(GooString *new_string);
-    void setCalloutLine(std::unique_ptr<AnnotCalloutLine> &&line);
+    void setCalloutLine(AnnotCalloutLine *line);
     void setIntent(AnnotFreeTextIntent new_intent);
 
     // getters
@@ -1203,7 +1196,7 @@ public:
     // typeHighlight, typeUnderline, typeSquiggly or typeStrikeOut
     void setType(AnnotSubtype new_type);
 
-    void setQuadrilaterals(const AnnotQuadrilaterals &quadPoints);
+    void setQuadrilaterals(AnnotQuadrilaterals *quadPoints);
 
     AnnotQuadrilaterals *getQuadrilaterals() const { return quadrilaterals.get(); }
 
@@ -1229,23 +1222,23 @@ public:
 
     void draw(Gfx *gfx, bool printing) override;
 
-    void setIcon(const std::string &new_icon);
+    void setIcon(GooString *new_icon);
 
-    void setCustomImage(std::unique_ptr<AnnotStampImageHelper> &&stampImageHelperA);
+    void setCustomImage(AnnotStampImageHelper *stampImageHelperA);
+
+    void clearCustomImage();
 
     // getters
-    const std::string &getIcon() const { return icon; }
-
-    Object getAppearanceResDict() override;
+    const GooString *getIcon() const { return icon.get(); }
 
 private:
     void initialize(PDFDoc *docA, Dict *dict);
     void generateStampDefaultAppearance();
     void generateStampCustomAppearance();
-    void updateAppearanceResDict();
 
-    std::string icon; // Name       (Default Draft)
-    std::unique_ptr<AnnotStampImageHelper> stampImageHelper;
+    std::unique_ptr<GooString> icon; // Name       (Default Draft)
+    AnnotStampImageHelper *stampImageHelper;
+    Ref updatedAppearanceStream;
 };
 
 //------------------------------------------------------------------------
@@ -1298,7 +1291,7 @@ public:
     void draw(Gfx *gfx, bool printing) override;
     void generatePolyLineAppearance(AnnotAppearanceBuilder *appearBuilder);
     void setType(AnnotSubtype new_type); // typePolygon or typePolyLine
-    void setVertices(const AnnotPath &path);
+    void setVertices(AnnotPath *path);
     void setStartEndStyle(AnnotLineEndingStyle start, AnnotLineEndingStyle end);
     void setInteriorColor(std::unique_ptr<AnnotColor> &&new_color);
     void setIntent(AnnotPolygonIntent new_intent);
@@ -1371,23 +1364,22 @@ public:
 
     void draw(Gfx *gfx, bool printing) override;
 
-    void setInkList(const std::vector<std::unique_ptr<AnnotPath>> &paths);
-    void setDrawBelow(bool drawBelow);
-    bool getDrawBelow();
+    void setInkList(AnnotPath **paths, int n_paths);
 
     // getters
-    const std::vector<std::unique_ptr<AnnotPath>> &getInkList() const { return inkList; }
+    AnnotPath **getInkList() const { return inkList; }
+    int getInkListLength() const { return inkListLength; }
 
 private:
-    void generateInkAppearance();
     void initialize(PDFDoc *docA, Dict *dict);
-    void writeInkList(const std::vector<std::unique_ptr<AnnotPath>> &paths, Array *dest_array);
-    void parseInkList(const Array &array);
+    void writeInkList(AnnotPath **paths, int n_paths, Array *dest_array);
+    void parseInkList(Array *src_array);
+    void freeInkList();
 
     // required
-    std::vector<std::unique_ptr<AnnotPath>> inkList; // InkList
+    AnnotPath **inkList; // InkList
+    int inkListLength;
 
-    bool drawBelow;
     // optional
     // inherited from Annot
     // AnnotBorderBS border;  // BS
@@ -1467,8 +1459,9 @@ public:
     ~AnnotWidget() override;
 
     void draw(Gfx *gfx, bool printing) override;
+    void invalidateAppearance() override;
 
-    void generateFieldAppearance(bool *addedDingbatsResource = nullptr);
+    void generateFieldAppearance();
     void updateAppearanceStream();
 
     AnnotWidgetHighlightMode getMode() { return mode; }
@@ -1495,6 +1488,7 @@ private:
     // inherited  from Annot
     // AnnotBorderBS border;                // BS
     Dict *parent; // Parent
+    Ref updatedAppearanceStream; // {-1,-1} if updateAppearanceStream has never been called
 };
 
 //------------------------------------------------------------------------
@@ -1636,7 +1630,8 @@ public:
         // optional
         Type type; // Subtype
         std::unique_ptr<GooString> name; // Name
-        std::vector<std::unique_ptr<Instance>> instances; // Instances
+        Instance **instances; // Instances
+        int nInstances;
     };
 
     class Content;
@@ -1677,9 +1672,11 @@ public:
 
     private:
         // optional
-        std::vector<std::unique_ptr<Configuration>> configurations; // Configurations
+        Configuration **configurations; // Configurations
+        int nConfigurations;
 
-        std::vector<std::unique_ptr<Asset>> assets; // Assets
+        Asset **assets; // Assets
+        int nAssets;
     };
 
     class POPPLER_PRIVATE_EXPORT Activation
@@ -1771,17 +1768,17 @@ public:
     Annots(const Annots &) = delete;
     Annots &operator=(const Annots &) = delete;
 
-    const std::vector<std::shared_ptr<Annot>> &getAnnots() { return annots; }
+    const std::vector<Annot *> &getAnnots() { return annots; }
 
-    void appendAnnot(std::shared_ptr<Annot> annot);
-    bool removeAnnot(const std::shared_ptr<Annot> &annot);
+    void appendAnnot(Annot *annot);
+    bool removeAnnot(Annot *annot);
 
 private:
-    std::shared_ptr<Annot> createAnnot(Object &&dictObject, const Object *obj);
-    std::shared_ptr<Annot> findAnnot(Ref *ref);
+    Annot *createAnnot(Object &&dictObject, const Object *obj);
+    Annot *findAnnot(Ref *ref);
 
     PDFDoc *doc;
-    std::vector<std::shared_ptr<Annot>> annots;
+    std::vector<Annot *> annots;
 };
 
 #endif

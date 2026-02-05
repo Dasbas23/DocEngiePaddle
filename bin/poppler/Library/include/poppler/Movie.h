@@ -5,7 +5,7 @@
 //---------------------------------------------------------------------------------
 // Hugo Mercier <hmercier31[at]gmail.com> (c) 2008
 // Carlos Garcia Campos <carlosgc@gnome.org> (c) 2010
-// Albert Astals Cid <aacid@kde.org> (c) 2017-2019, 2021, 2022, 2024
+// Albert Astals Cid <aacid@kde.org> (c) 2017-2019, 2021, 2022
 //
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -34,7 +34,7 @@ struct MovieActivationParameters
 {
 
     MovieActivationParameters();
-    ~MovieActivationParameters() = default;
+    ~MovieActivationParameters();
 
     // parse from a "Movie Activation" dictionary
     void parseMovieActivation(const Object *aDict);
@@ -86,7 +86,7 @@ public:
     bool isOk() const { return ok; }
     const MovieActivationParameters *getActivationParameters() const { return &MA; }
 
-    const GooString *getFileName() const { return fileName.get(); }
+    const GooString *getFileName() const { return fileName; }
 
     unsigned short getRotationAngle() const { return rotationAngle; }
     void getAspect(int *widthA, int *heightA) const
@@ -115,7 +115,7 @@ private:
     Object poster;
     bool showPoster;
 
-    std::unique_ptr<GooString> fileName;
+    GooString *fileName;
 
     MovieActivationParameters MA;
 };

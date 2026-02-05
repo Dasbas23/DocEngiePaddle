@@ -6,10 +6,9 @@
 //
 // Copyright 2013, 2014 Igalia S.L.
 // Copyright 2014 Luigi Scarso <luigi.scarso@gmail.com>
-// Copyright 2014, 2018, 2019, 2021, 2023, 2024 Albert Astals Cid <aacid@kde.org>
+// Copyright 2014, 2018, 2019, 2021, 2023 Albert Astals Cid <aacid@kde.org>
 // Copyright 2018 Adam Reichold <adam.reichold@t-online.de>
 // Copyright 2021, 2023 Adrian Johnson <ajohnson@redneon.com>
-// Copyright 2025 g10 Code GmbH, Author: Sune Stolborg Vuorela <sune@vuorela.dk>
 //
 //========================================================================
 
@@ -129,7 +128,8 @@ public:
     const Object *getValue() const { return &value; }
     static Object *getDefaultValue(Type type);
 
-    const char *getName() const { return (type == UserProperty ? name.c_str() : getTypeName()); }
+    // The caller gets the ownership of the return GooString and is responsible of deleting it
+    std::unique_ptr<GooString> getName() const { return std::make_unique<GooString>(type == UserProperty ? name.c_str() : getTypeName()); }
 
     // The revision is optional, and defaults to zero.
     unsigned int getRevision() const { return revision; }
@@ -142,7 +142,7 @@ public:
     // The formatted value may be in the PDF, or be left undefined (nullptr).
     // In the later case the user agent should provide a default representation.
     const char *getFormattedValue() const { return formatted ? formatted->c_str() : nullptr; }
-    void setFormattedValue(const GooString *formattedA);
+    void setFormattedValue(const char *formattedA);
 
     ~Attribute();
 
@@ -153,7 +153,7 @@ private:
     GooString name;
     Object value;
     bool hidden;
-    std::unique_ptr<GooString> formatted;
+    GooString *formatted;
 
     bool checkType(StructElement *element = nullptr);
     static Type getTypeForName(const char *name, StructElement *element = nullptr);
@@ -251,21 +251,21 @@ public:
     StructTreeRoot *getStructTreeRoot() { return treeRoot; }
 
     // Optional element identifier.
-    const GooString *getID() const { return isContent() ? nullptr : s->id.get(); }
-    GooString *getID() { return isContent() ? nullptr : s->id.get(); }
+    const GooString *getID() const { return isContent() ? nullptr : s->id; }
+    GooString *getID() { return isContent() ? nullptr : s->id; }
 
     // Optional ISO language name, e.g. en_US
     GooString *getLanguage()
     {
         if (!isContent() && s->language) {
-            return s->language.get();
+            return s->language;
         }
         return parent ? parent->getLanguage() : nullptr;
     }
     const GooString *getLanguage() const
     {
         if (!isContent() && s->language) {
-            return s->language.get();
+            return s->language;
         }
         return parent ? parent->getLanguage() : nullptr;
     }
@@ -280,12 +280,12 @@ public:
     }
 
     // Optional element title, in human-readable form.
-    const GooString *getTitle() const { return isContent() ? nullptr : s->title.get(); }
-    GooString *getTitle() { return isContent() ? nullptr : s->title.get(); }
+    const GooString *getTitle() const { return isContent() ? nullptr : s->title; }
+    GooString *getTitle() { return isContent() ? nullptr : s->title; }
 
     // Optional element expanded abbreviation text.
-    const GooString *getExpandedAbbr() const { return isContent() ? nullptr : s->expandedAbbr.get(); }
-    GooString *getExpandedAbbr() { return isContent() ? nullptr : s->expandedAbbr.get(); }
+    const GooString *getExpandedAbbr() const { return isContent() ? nullptr : s->expandedAbbr; }
+    GooString *getExpandedAbbr() { return isContent() ? nullptr : s->expandedAbbr; }
 
     unsigned getNumChildren() const { return isContent() ? 0 : s->elements.size(); }
     const StructElement *getChild(int i) const { return isContent() ? nullptr : s->elements.at(i); }
@@ -311,11 +311,11 @@ public:
 
     const Attribute *findAttribute(Attribute::Type attributeType, bool inherit = false, Attribute::Owner owner = Attribute::UnknownOwner) const;
 
-    const GooString *getAltText() const { return isContent() ? nullptr : s->altText.get(); }
-    GooString *getAltText() { return isContent() ? nullptr : s->altText.get(); }
+    const GooString *getAltText() const { return isContent() ? nullptr : s->altText; }
+    GooString *getAltText() { return isContent() ? nullptr : s->altText; }
 
-    const GooString *getActualText() const { return isContent() ? nullptr : s->actualText.get(); }
-    GooString *getActualText() { return isContent() ? nullptr : s->actualText.get(); }
+    const GooString *getActualText() const { return isContent() ? nullptr : s->actualText; }
+    GooString *getActualText() { return isContent() ? nullptr : s->actualText; }
 
     // Content text referenced by the element:
     //
@@ -332,7 +332,7 @@ public:
     //
     GooString *getText(bool recursive = true) const { return appendSubTreeText(nullptr, recursive); }
 
-    TextSpanArray getTextSpans() const
+    const TextSpanArray getTextSpans() const
     {
         if (!isContent()) {
             return TextSpanArray();
@@ -353,12 +353,12 @@ private:
     struct StructData
     {
         Ref parentRef;
-        std::unique_ptr<GooString> altText;
-        std::unique_ptr<GooString> actualText;
-        std::unique_ptr<GooString> id;
-        std::unique_ptr<GooString> title;
-        std::unique_ptr<GooString> expandedAbbr;
-        std::unique_ptr<GooString> language;
+        GooString *altText;
+        GooString *actualText;
+        GooString *id;
+        GooString *title;
+        GooString *expandedAbbr;
+        GooString *language;
         unsigned int revision;
         ElemPtrArray elements;
         AttrPtrArray attributes;

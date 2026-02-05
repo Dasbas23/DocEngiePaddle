@@ -5,7 +5,7 @@
 // This file is licensed under the GPLv2 or later
 //
 // Copyright 2013, 2014 Igalia S.L.
-// Copyright 2018, 2019, 2024, 2025 Albert Astals Cid <aacid@kde.org>
+// Copyright 2018, 2019 Albert Astals Cid <aacid@kde.org>
 // Copyright 2018 Adrian Johnson <ajohnson@redneon.com>
 // Copyright 2018 Adam Reichold <adam.reichold@t-online.de>
 //
@@ -22,10 +22,10 @@
 class Dict;
 class PDFDoc;
 
-class POPPLER_PRIVATE_EXPORT StructTreeRoot
+class StructTreeRoot
 {
 public:
-    StructTreeRoot(PDFDoc *docA, const Dict &rootDict);
+    StructTreeRoot(PDFDoc *docA, Dict *rootDict);
     ~StructTreeRoot();
 
     StructTreeRoot &operator=(const StructTreeRoot &) = delete;
@@ -63,8 +63,13 @@ private:
     // object references and pointers to StructElement objects.
     struct Parent
     {
-        Ref ref = Ref::INVALID();
-        StructElement *element = nullptr;
+        Ref ref;
+        StructElement *element;
+
+        Parent() : element(nullptr) { ref = Ref::INVALID(); }
+        Parent(const Parent &p) = default;
+        Parent &operator=(const Parent &) = default;
+        ~Parent() { }
     };
 
     PDFDoc *doc;
@@ -74,8 +79,8 @@ private:
     std::map<int, std::vector<Parent>> parentTree;
     std::multimap<Ref, Parent *> refToParentMap;
 
-    void parse(const Dict &rootDict);
-    void parseNumberTreeNode(const Dict &node);
+    void parse(Dict *rootDict);
+    void parseNumberTreeNode(Dict *node);
     void parentTreeAdd(const Ref objectRef, StructElement *element);
 
     friend class StructElement;
