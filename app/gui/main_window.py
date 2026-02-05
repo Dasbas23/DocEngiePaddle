@@ -28,7 +28,7 @@ class PDFClassifierApp(ctk.CTk):
 
         # Configuración Ventana Principal
         self.title(f"{TITULO_APP} - {VERSION_ACTUAL}")
-        self.geometry("1000x800")
+        self.geometry("1200x1000")
         ctk.set_appearance_mode("Dark")
         ctk.set_default_color_theme("blue")
 
